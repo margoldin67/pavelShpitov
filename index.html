@@ -1608,6 +1608,71 @@
     }
     updateGyroButtons();
   }
+
+  // ===== АВТОВКЛЮЧЕНИЕ ГИРОСКОПА НА ТЕЛЕФОНАХ =====
+  function isMobileDevice() {
+    return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent || "") ||
+      (window.innerWidth <= 820 && ("ontouchstart" in window || (navigator.maxTouchPoints || 0) > 0));
+  }
+
+  var iosUnlockBound = false;
+  function unbindIosUnlock() {
+    if (!iosUnlockBound) return;
+    iosUnlockBound = false;
+    document.removeEventListener("touchstart", onFirstTouchIos, true);
+    document.removeEventListener("click", onFirstTouchIos, true);
+  }
+
+  function onFirstTouchIos(e) {
+    if (!gyroOn) {
+      unbindIosUnlock();
+      return;
+    }
+    if (e && e.target && e.target.id === "gyroBtn") {
+      unbindIosUnlock();
+      return;
+    }
+    unbindIosUnlock();
+    var needOri = typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function";
+    var needMot = typeof DeviceMotionEvent !== "undefined" && typeof DeviceMotionEvent.requestPermission === "function";
+    Promise.all([
+      needOri ? DeviceOrientationEvent.requestPermission().catch(function() { return "denied"; }) : Promise.resolve("granted"),
+      needMot ? DeviceMotionEvent.requestPermission().catch(function() { return "denied"; }) : Promise.resolve("granted")
+    ]).then(function(results) {
+      if (!gyroOn) return;
+      if (results[0] === "granted" || results[1] === "granted") {
+        attachMotionListeners();
+        document.getElementById("gyroModeLbl").innerText = "ГИРОСКОП";
+        document.getElementById("logMsg").innerHTML = "🌀 ГИРОСКОП РАЗБЛОКИРОВАН! КРУТИ И ТРЯСИ!";
+      } else {
+        document.getElementById("gyroModeLbl").innerText = "НЕТ ДОСТУПА";
+        document.getElementById("logMsg").innerHTML = "⚠️ Доступ к датчикам отклонен — жми «БЕШЕНОЕ ВРАЩЕНИЕ»!";
+      }
+    });
+  }
+
+  if (isMobileDevice()) {
+    gyroOn = true;
+    sensorFired = false;
+    attachMotionListeners();
+    updateGyroButtons();
+    startGyroLoop();
+
+    var needIosPerm =
+      (typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function") ||
+      (typeof DeviceMotionEvent !== "undefined" && typeof DeviceMotionEvent.requestPermission === "function");
+
+    if (needIosPerm) {
+      document.getElementById("gyroModeLbl").innerText = "ТАПНИ (iOS)";
+      document.getElementById("logMsg").innerHTML = "📱 Тапни в любое место экрана, чтобы запустить гироскоп (iOS)!";
+      iosUnlockBound = true;
+      document.addEventListener("touchstart", onFirstTouchIos, true);
+      document.addEventListener("click", onFirstTouchIos, true);
+    } else {
+      document.getElementById("gyroModeLbl").innerText = "АВТО-ГИРО";
+      document.getElementById("logMsg").innerHTML = "📱 Гироскоп включён автоматически! Крути и тряси телефон!";
+    }
+  }
 </ScRiPt>
 
 <!-- Забыли пару закрывающих тегов — с любовью -->
