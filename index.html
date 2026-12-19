@@ -488,43 +488,86 @@
     }
   }
 
-  /* Вспышка и ударная волна (плавная, без резкого стробоскопа) */
-  #boomRing {
+  /* ===== ЦЕПНОЙ ВЗРЫВ С ПОЭЛЕМЕНТНОЙ ДЕТОНАЦИЕЙ ===== */
+  #boomCanvas {
     display: none;
     position: fixed;
-    left: 50%;
-    top: 50%;
-    width: 40px;
-    height: 40px;
-    margin-left: -20px;
-    margin-top: -20px;
-    border-radius: 50%;
-    border: 18px solid #ff6600;
-    background: radial-gradient(circle, rgba(255,255,150,0.95) 0%, rgba(255,80,0,0.7) 55%, rgba(0,0,0,0) 75%);
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
     z-index: 100004;
     pointer-events: none;
   }
-  #boomRing.fire {
+  #boomCanvas.active {
     display: block;
-    animation: shockwave 0.9s ease-out forwards;
-  }
-  @keyframes shockwave {
-    0% { transform: scale(1); opacity: 1; }
-    100% { transform: scale(45); opacity: 0; }
   }
 
-  .boom-particle {
+  #boomHud {
+    display: none;
+    position: fixed;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100007;
+    background: #000;
+    color: #ffff00;
+    border: 4px ridge #ff3300;
+    padding: 5px 14px;
+    font-family: Impact, "Arial Black", sans-serif;
+    font-size: 16px;
+    letter-spacing: 1px;
+    box-shadow: 0 0 18px #ff3300;
+    white-space: nowrap;
+  }
+  #boomHud.show {
+    display: block;
+  }
+
+  /* Вспышка кнопки перед детонацией */
+  #yarcheBtn.armed {
+    animation: armPulse 0.14s infinite alternate;
+    background: #ff0000 !important;
+    color: #ffffff !important;
+    box-shadow: 0 0 30px #ffff00, 0 0 60px #ff0000 !important;
+  }
+  @keyframes armPulse {
+    from { transform: scale(1) rotate(-2deg); }
+    to { transform: scale(1.09) rotate(2deg); }
+  }
+
+  /* Смайлик 💥 прямо на каждом взрывающемся элементе */
+  .boom-stamp {
     position: fixed;
     z-index: 100005;
     pointer-events: none;
-    font-size: 28px;
+    font-size: 46px;
+    line-height: 1;
+    transform: translate(-50%, -50%) scale(0.2);
+    filter: drop-shadow(0 0 12px #ff6600) drop-shadow(0 0 24px #ff0000);
+    animation: boomPop 0.65s cubic-bezier(0.12, 0.9, 0.25, 1.3) forwards;
     user-select: none;
-    transition: transform 1.4s cubic-bezier(0.15, 0.85, 0.35, 1), opacity 1.4s ease-out;
+  }
+  @keyframes boomPop {
+    0% { transform: translate(-50%, -50%) scale(0.2) rotate(-18deg); opacity: 1; }
+    28% { transform: translate(-50%, -50%) scale(1.55) rotate(12deg); opacity: 1; }
+    65% { transform: translate(-50%, -50%) scale(1.25) rotate(-6deg); opacity: 0.95; }
+    100% { transform: translate(-50%, -50%) scale(2.1) rotate(22deg); opacity: 0; }
   }
 
-  .exploded-piece {
-    transition: transform 1.25s cubic-bezier(0.18, 0.9, 0.32, 1.15), opacity 1.2s ease-in !important;
+  /* Обугливание и разлёт взорванной кнопки/блока */
+  .piece-primed {
+    box-shadow: 0 0 22px #ffaa00, 0 0 40px #ff2200 !important;
+    filter: brightness(1.8) saturate(2.2) contrast(1.4) !important;
+  }
+  .piece-blown {
+    transition: transform 0.95s cubic-bezier(0.16, 0.88, 0.32, 1.08), opacity 0.9s ease-in, filter 0.35s !important;
+    filter: brightness(0.35) sepia(0.9) hue-rotate(-35deg) saturate(3) contrast(1.4) !important;
     pointer-events: none !important;
+  }
+
+  /* Тряска экрана */
+  #main.blast-shake {
+    will-change: transform;
   }
 
   #yarcheAftermath {
@@ -532,7 +575,7 @@
     position: fixed;
     inset: 0;
     z-index: 100006;
-    background: radial-gradient(circle at center, rgba(60, 0, 0, 0.92), rgba(10, 0, 20, 0.97));
+    background: radial-gradient(circle at center, rgba(60, 10, 0, 0.72), rgba(5, 0, 12, 0.9));
     color: #ffff00;
     overflow-y: auto;
     padding: 18px 12px;
@@ -543,14 +586,19 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    animation: aftermathIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  @keyframes aftermathIn {
+    from { opacity: 0; transform: scale(1.18); }
+    to { opacity: 1; transform: scale(1); }
   }
   .aftermathCard {
     max-width: 460px;
     width: 100%;
-    background: repeating-linear-gradient(45deg, #220000, #220000 14px, #331100 14px, #331100 28px);
+    background: repeating-linear-gradient(45deg, #1b0000, #1b0000 14px, #2b0f00 14px, #2b0f00 28px);
     border: 7px ridge #ff6600;
     padding: 16px;
-    box-shadow: 0 0 28px #ff3300, 8px 8px 0 #000;
+    box-shadow: 0 0 36px #ff3300, 8px 8px 0 #000;
     color: #fff;
   }
   .yarcheLink {
@@ -1299,8 +1347,9 @@
   </marquee>
 </div>
 
-<!-- ЭФФЕКТ ВЗРЫВА И ЭКРАН ПОСЛЕ ВЗРЫВА -->
-<div id="boomRing"></div>
+<!-- ЭФФЕКТ ЦЕПНОГО ВЗРЫВА И ЭКРАН ПОСЛЕ ВЗРЫВА -->
+<canvas id="boomCanvas"></canvas>
+<div id="boomHud">💥 ДЕТОНАЦИЯ: <span id="boomCountLbl">0</span> / <span id="boomTotalLbl">0</span></div>
 <div id="yarcheAftermath">
   <div class="aftermathCard">
     <div style="font-size:48px;">💥🛒💥</div>
@@ -1830,45 +1879,116 @@
     }
   }
 
-  // ===== КНОПКА "ПРОЛОЖИТЬ ПУТЬ ДО ЯРЧЕ" -> ВЗРЫВ САЙТА =====
+  // ===== ЦЕПНОЙ ВЗРЫВ САЙТА (ПОЭЛЕМЕНТНАЯ ДЕТОНАЦИЯ -> ФИНАЛЬНЫЙ БАХ) =====
   var siteExploded = false;
   var savedPieces = [];
+  var boomTimers = [];
+  var boomRaf = null;
+  var boomParticles = [];
+  var boomRings = [];
+  var boomFlashAlpha = 0;
+  var screenShake = 0;
+  var lastPopAudio = 0;
+  var emberMode = false;
 
-  function playBoomSound() {
+  function ensureAudio() {
     try {
       if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
       if (audioCtx.state === "suspended") audioCtx.resume();
+    } catch (e) {}
+  }
+
+  function playArmBeep(freq) {
+    try {
+      ensureAudio();
+      var now = audioCtx.currentTime;
+      var osc = audioCtx.createOscillator();
+      var g = audioCtx.createGain();
+      osc.type = "square";
+      osc.frequency.setValueAtTime(freq, now);
+      g.gain.setValueAtTime(0.11, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+      osc.connect(g);
+      g.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.1);
+    } catch (e) {}
+  }
+
+  function playMiniPop(scale) {
+    try {
+      var nowMs = Date.now();
+      if (nowMs - lastPopAudio < 45) return;
+      lastPopAudio = nowMs;
+      ensureAudio();
       var now = audioCtx.currentTime;
 
-      // Низкий басовый удар
       var osc = audioCtx.createOscillator();
       var og = audioCtx.createGain();
+      var baseF = (140 + Math.random() * 140) / (scale || 1);
       osc.type = "sawtooth";
-      osc.frequency.setValueAtTime(140, now);
-      osc.frequency.exponentialRampToValueAtTime(24, now + 0.85);
-      og.gain.setValueAtTime(0.28, now);
-      og.gain.exponentialRampToValueAtTime(0.001, now + 0.9);
+      osc.frequency.setValueAtTime(baseF, now);
+      osc.frequency.exponentialRampToValueAtTime(32, now + 0.18);
+      og.gain.setValueAtTime(0.14, now);
+      og.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
       osc.connect(og);
       og.connect(audioCtx.destination);
       osc.start(now);
-      osc.stop(now + 0.92);
+      osc.stop(now + 0.22);
 
-      // Шумовой взрыв
-      var bufLen = Math.floor(audioCtx.sampleRate * 0.9);
+      var len = Math.floor(audioCtx.sampleRate * 0.16);
+      var buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+      var d = buf.getChannelData(0);
+      for (var i = 0; i < len; i++) {
+        d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.2);
+      }
+      var ns = audioCtx.createBufferSource();
+      ns.buffer = buf;
+      var flt = audioCtx.createBiquadFilter();
+      flt.type = "bandpass";
+      flt.frequency.setValueAtTime(600 + Math.random() * 900, now);
+      var ng = audioCtx.createGain();
+      ng.gain.setValueAtTime(0.15, now);
+      ng.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+      ns.connect(flt);
+      flt.connect(ng);
+      ng.connect(audioCtx.destination);
+      ns.start(now);
+    } catch (e) {}
+  }
+
+  function playMegaBoom() {
+    try {
+      ensureAudio();
+      var now = audioCtx.currentTime;
+
+      var osc = audioCtx.createOscillator();
+      var og = audioCtx.createGain();
+      osc.type = "sawtooth";
+      osc.frequency.setValueAtTime(160, now);
+      osc.frequency.exponentialRampToValueAtTime(20, now + 1.15);
+      og.gain.setValueAtTime(0.32, now);
+      og.gain.exponentialRampToValueAtTime(0.001, now + 1.2);
+      osc.connect(og);
+      og.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 1.22);
+
+      var bufLen = Math.floor(audioCtx.sampleRate * 1.25);
       var buf = audioCtx.createBuffer(1, bufLen, audioCtx.sampleRate);
       var data = buf.getChannelData(0);
       for (var i = 0; i < bufLen; i++) {
-        data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / bufLen, 1.8);
+        data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / bufLen, 1.5);
       }
       var noise = audioCtx.createBufferSource();
       noise.buffer = buf;
       var filter = audioCtx.createBiquadFilter();
       filter.type = "lowpass";
-      filter.frequency.setValueAtTime(1400, now);
-      filter.frequency.exponentialRampToValueAtTime(120, now + 0.85);
+      filter.frequency.setValueAtTime(1900, now);
+      filter.frequency.exponentialRampToValueAtTime(85, now + 1.15);
       var ng = audioCtx.createGain();
-      ng.gain.setValueAtTime(0.32, now);
-      ng.gain.exponentialRampToValueAtTime(0.001, now + 0.9);
+      ng.gain.setValueAtTime(0.36, now);
+      ng.gain.exponentialRampToValueAtTime(0.001, now + 1.2);
       noise.connect(filter);
       filter.connect(ng);
       ng.connect(audioCtx.destination);
@@ -1876,110 +1996,376 @@
     } catch (e) {}
   }
 
-  function spawnBoomParticles(cx, cy) {
-    var emojis = ["💥", "🔥", "💨", "🛒", "🥟", "🥖", "🥛", "🥔", "🍌", "🧀", "🧾", "⭐", "💣", "🧻"];
-    for (var i = 0; i < 42; i++) {
-      (function(idx) {
-        var p = document.createElement("span");
-        p.className = "boom-particle";
-        p.innerText = emojis[idx % emojis.length];
-        p.style.left = cx + "px";
-        p.style.top = cy + "px";
-        p.style.fontSize = (20 + Math.floor(Math.random() * 24)) + "px";
-        document.body.appendChild(p);
+  function resizeBoomCanvas() {
+    var cv = document.getElementById("boomCanvas");
+    if (!cv) return;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = Math.floor(window.innerWidth * dpr);
+    cv.height = Math.floor(window.innerHeight * dpr);
+    var ctx = cv.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
 
-        var angle = Math.random() * Math.PI * 2;
-        var dist = 120 + Math.random() * (Math.max(window.innerWidth, window.innerHeight) * 0.75);
-        var tx = Math.cos(angle) * dist;
-        var ty = Math.sin(angle) * dist + 140;
-        var rot = (Math.random() - 0.5) * 900;
+  function spawnCanvasBlast(x, y, power, shardColor) {
+    // Кольцо ударной волны
+    boomRings.push({
+      x: x, y: y,
+      r: 8,
+      maxR: 60 + power * 55,
+      alpha: 0.95,
+      lineW: 4 + power * 3,
+      color: power > 2 ? "#ffff66" : "#ff8800"
+    });
 
-        requestAnimationFrame(function() {
-          p.style.transform = "translate3d(" + tx + "px, " + ty + "px, 0) rotate(" + rot + "deg) scale(" + (0.4 + Math.random()) + ")";
-          p.style.opacity = "0";
-        });
-        setTimeout(function() {
-          if (p.parentNode) p.parentNode.removeChild(p);
-        }, 1550);
-      })(i);
+    // Искры и огненный шар
+    var count = Math.min(55, Math.floor(14 * power));
+    var fireColors = ["#ffffaa", "#ffdd00", "#ff7700", "#ff2200", "#ffffff"];
+    for (var i = 0; i < count; i++) {
+      var ang = Math.random() * Math.PI * 2;
+      var spd = (1.6 + Math.random() * 5.8) * Math.sqrt(power);
+      boomParticles.push({
+        type: i % 5 === 0 ? "smoke" : (i % 4 === 0 ? "shard" : "fire"),
+        x: x,
+        y: y,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd - (i % 5 === 0 ? 1.5 : 0.8),
+        size: i % 5 === 0 ? (10 + Math.random() * 14) * power * 0.65 : (3 + Math.random() * 6) * Math.sqrt(power),
+        life: 1,
+        decay: i % 5 === 0 ? (0.012 + Math.random() * 0.01) : (0.022 + Math.random() * 0.025),
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 0.35,
+        color: i % 4 === 0 ? (shardColor || "#ff00ff") : fireColors[Math.floor(Math.random() * fireColors.length)]
+      });
     }
+
+    // Лимит частиц для плавных 60 FPS на телефоне
+    if (boomParticles.length > 420) {
+      boomParticles.splice(0, boomParticles.length - 420);
+    }
+  }
+
+  function stampBoomEmoji(x, y, sizePx) {
+    var st = document.createElement("span");
+    st.className = "boom-stamp";
+    st.innerText = Math.random() > 0.2 ? "💥" : "🔥";
+    st.style.left = x + "px";
+    st.style.top = y + "px";
+    st.style.fontSize = Math.floor(sizePx) + "px";
+    document.body.appendChild(st);
+    setTimeout(function() {
+      if (st.parentNode) st.parentNode.removeChild(st);
+    }, 680);
+  }
+
+  function startBoomRenderLoop() {
+    if (boomRaf) return;
+    var cv = document.getElementById("boomCanvas");
+    var ctx = cv.getContext("2d");
+    var mainEl = document.getElementById("main");
+
+    function frame() {
+      if (!siteExploded && boomParticles.length === 0 && boomRings.length === 0 && boomFlashAlpha <= 0.01) {
+        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        cv.classList.remove("active");
+        boomRaf = null;
+        return;
+      }
+
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+      // Лёгкое тление углей после финального взрыва
+      if (emberMode && boomParticles.length < 75 && Math.random() < 0.65) {
+        boomParticles.push({
+          type: Math.random() < 0.35 ? "smoke" : "ember",
+          x: Math.random() * window.innerWidth,
+          y: window.innerHeight + 10,
+          vx: (Math.random() - 0.5) * 1.4,
+          vy: -(1.2 + Math.random() * 2.8),
+          size: Math.random() < 0.35 ? 16 + Math.random() * 22 : 2 + Math.random() * 4,
+          life: 1,
+          decay: 0.008 + Math.random() * 0.009,
+          rot: 0, vrot: 0,
+          color: Math.random() < 0.5 ? "#ffaa00" : "#ff4400"
+        });
+      }
+
+      // Ударные волны
+      for (var r = boomRings.length - 1; r >= 0; r--) {
+        var rg = boomRings[r];
+        rg.r += (rg.maxR - rg.r) * 0.16;
+        rg.alpha -= 0.045;
+        if (rg.alpha <= 0.01) {
+          boomRings.splice(r, 1);
+          continue;
+        }
+        ctx.save();
+        ctx.globalAlpha = rg.alpha;
+        ctx.strokeStyle = rg.color;
+        ctx.lineWidth = rg.lineW * rg.alpha;
+        ctx.beginPath();
+        ctx.arc(rg.x, rg.y, rg.r, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Частицы (огонь, осколки, дым, угли)
+      for (var i = boomParticles.length - 1; i >= 0; i--) {
+        var p = boomParticles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.type === "shard") {
+          p.vy += 0.24;
+          p.rot += p.vrot;
+        } else if (p.type === "fire") {
+          p.vx *= 0.94;
+          p.vy *= 0.94;
+          p.vy += 0.05;
+        } else if (p.type === "smoke") {
+          p.vx *= 0.97;
+          p.vy -= 0.04;
+          p.size += 0.35;
+        } else if (p.type === "ember") {
+          p.vx += (Math.random() - 0.5) * 0.12;
+        }
+        p.life -= p.decay;
+        if (p.life <= 0) {
+          boomParticles.splice(i, 1);
+          continue;
+        }
+
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.life);
+        if (p.type === "smoke") {
+          ctx.globalAlpha = Math.max(0, p.life * 0.42);
+          ctx.fillStyle = "#221a18";
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (p.type === "shard") {
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size, -p.size * 0.55, p.size * 2, p.size * 1.1);
+        } else {
+          ctx.fillStyle = p.color;
+          ctx.shadowColor = "#ff4400";
+          ctx.shadowBlur = p.type === "fire" ? 12 : 6;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, Math.max(1, p.size * p.life), 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      // Плавный тёплый отблеск финального взрыва
+      if (boomFlashAlpha > 0.01) {
+        ctx.fillStyle = "rgba(255, 160, 40, " + boomFlashAlpha.toFixed(3) + ")";
+        ctx.fillRect(0, 0, window.innerWidth, window.innerHeight);
+        boomFlashAlpha *= 0.88;
+      }
+
+      // Экранная тряска
+      if (screenShake > 0.4 && mainEl) {
+        var sx = (Math.random() - 0.5) * screenShake;
+        var sy = (Math.random() - 0.5) * screenShake;
+        var sr = (Math.random() - 0.5) * (screenShake * 0.14);
+        mainEl.style.transform = "translate3d(" + sx.toFixed(1) + "px," + sy.toFixed(1) + "px,0) rotate(" + sr.toFixed(2) + "deg)";
+        screenShake *= 0.86;
+      } else if (screenShake !== 0 && mainEl) {
+        screenShake = 0;
+        if (!gyroOn && !spinDemoOn) mainEl.style.transform = "";
+      }
+
+      boomRaf = requestAnimationFrame(frame);
+    }
+
+    boomRaf = requestAnimationFrame(frame);
+  }
+
+  function detonateElement(el, originX, originY, power, idx, total) {
+    if (!siteExploded) return;
+    var r = el.getBoundingClientRect();
+    var ex = r.left + r.width / 2;
+    var ey = r.top + r.height / 2;
+
+    // Если элемент сейчас вне экрана, всё равно красиво "прилетает" по краям
+    var onScreen = r.bottom > -20 && r.top < window.innerHeight + 20 && r.right > -20 && r.left < window.innerWidth + 20;
+    var bx = Math.max(18, Math.min(window.innerWidth - 18, ex));
+    var by = Math.max(18, Math.min(window.innerHeight - 18, ey));
+
+    var cs = window.getComputedStyle(el);
+    var col = cs.backgroundColor;
+    if (!col || col === "rgba(0, 0, 0, 0)" || col === "transparent") col = "#ff6600";
+
+    // Короткая вспышка накаливания перед разлётом
+    el.classList.add("piece-primed");
+
+    if (onScreen) {
+      stampBoomEmoji(bx, by, 38 + Math.min(48, Math.max(r.width, r.height) * 0.25));
+      spawnCanvasBlast(bx, by, power, col);
+      screenShake = Math.max(screenShake, 10 + power * 8);
+      playMiniPop(power);
+      try { if (navigator.vibrate) navigator.vibrate(25); } catch (e) {}
+    }
+
+    var lbl = document.getElementById("boomCountLbl");
+    if (lbl) lbl.innerText = idx + 1;
+
+    // Сам элемент подлетает и разлетается от центра кнопки
+    var ang = Math.atan2(ey - originY, ex - originX) + (Math.random() - 0.5) * 0.9;
+    var dist = 260 + Math.random() * (Math.max(window.innerWidth, window.innerHeight) * 0.85);
+    var dx = Math.cos(ang) * dist;
+    var dy = Math.sin(ang) * dist + 140;
+    var rot = (Math.random() - 0.5) * 680;
+
+    var t = setTimeout(function() {
+      if (!siteExploded) return;
+      el.classList.remove("piece-primed");
+      el.classList.add("piece-blown");
+      el.style.transform = "translate3d(" + dx.toFixed(0) + "px," + dy.toFixed(0) + "px,0) rotate(" + rot.toFixed(0) + "deg) scale(" + (0.25 + Math.random() * 0.6).toFixed(2) + ")";
+      el.style.opacity = "0";
+    }, 60);
+    boomTimers.push(t);
   }
 
   function explodeSiteToYarche() {
     if (siteExploded) return;
     siteExploded = true;
-
-    // Вибрация на телефонах (если поддерживается)
-    try {
-      if (navigator.vibrate) navigator.vibrate([120, 40, 220, 40, 100]);
-    } catch (e) {}
+    emberMode = false;
+    boomParticles = [];
+    boomRings = [];
+    savedPieces = [];
 
     var btn = document.getElementById("yarcheBtn");
     var rect = btn ? btn.getBoundingClientRect() : { left: window.innerWidth / 2, top: window.innerHeight / 2, width: 0, height: 0 };
     var cx = rect.left + rect.width / 2;
     var cy = rect.top + rect.height / 2;
 
-    playBoomSound();
+    resizeBoomCanvas();
+    document.getElementById("boomCanvas").classList.add("active");
+    document.getElementById("boomHud").classList.add("show");
+    if (btn) btn.classList.add("armed");
+    startBoomRenderLoop();
 
-    // Ударная волна
-    var ring = document.getElementById("boomRing");
-    ring.classList.remove("fire");
-    void ring.offsetWidth;
-    ring.style.left = cx + "px";
-    ring.style.top = cy + "px";
-    ring.classList.add("fire");
+    // Тревожный писк перед взводом
+    playArmBeep(880);
+    boomTimers.push(setTimeout(function() { playArmBeep(1180); }, 130));
+    boomTimers.push(setTimeout(function() { playArmBeep(1480); }, 250));
 
-    spawnBoomParticles(cx, cy);
-
-    // Разлетаются все куски сайта!
-    var targets = document.querySelectorAll(
-      "#main > table, #yarcheBox, #fakePopup, #skrepysh, #bottomTicker, " +
-      ".superTable > tbody > tr > td, #about, #price, #gallery, #tools, #game, #guestbook, #chat, " +
-      ".aaa, .bbb, .ccc, .ddd, .btn3d, .badge88, .brokenPhoto, h1, svg, pre"
+    // Собираем ОТДЕЛЬНЫЕ кнопки, баннеры, карточки и блоки (сначала мелочь, потом всё остальное!)
+    var raw = document.querySelectorAll(
+      ".btn3d, .badge88, .brokenPhoto, #fakePopup, #skrepysh, .aaa, .bbb, .ccc, .ddd, " +
+      "svg, pre, h1, #about, #price, #gallery, #tools, #game, #guestbook, #chat, #bottomTicker, #yarcheBox"
     );
 
-    savedPieces = [];
-    for (var i = 0; i < targets.length; i++) {
-      var el = targets[i];
+    var list = [];
+    for (var i = 0; i < raw.length; i++) {
+      var el = raw[i];
+      if (!el || el.offsetParent === null) continue;
+      var er = el.getBoundingClientRect();
+      var ex = er.left + er.width / 2;
+      var ey = er.top + er.height / 2;
+      var dist = Math.hypot(ex - cx, ey - cy);
+      list.push({ el: el, dist: dist + (Math.random() * 90) });
       savedPieces.push({ el: el, tr: el.style.transform, op: el.style.opacity });
-      el.classList.add("exploded-piece");
-
-      var dx = (Math.random() - 0.5) * window.innerWidth * 1.9;
-      var dy = (Math.random() - 0.35) * window.innerHeight * 1.7 + 160;
-      var rot = (Math.random() - 0.5) * 720;
-      var sc = 0.2 + Math.random() * 0.9;
-      el.style.transform = "translate3d(" + dx.toFixed(0) + "px, " + dy.toFixed(0) + "px, 0) rotate(" + rot.toFixed(0) + "deg) scale(" + sc.toFixed(2) + ")";
-      el.style.opacity = "0";
     }
 
-    shakeImpulse = 30;
-    document.body.classList.add("gyro-shake");
-    setTimeout(function() {
-      document.body.classList.remove("gyro-shake");
-    }, 650);
+    // Сначала взрывается сама кнопка Ярче, затем волной расходятся все кнопки и блоки!
+    list.sort(function(a, b) {
+      if (a.el.id === "yarcheBox") return -1;
+      if (b.el.id === "yarcheBox") return 1;
+      return a.dist - b.dist;
+    });
 
-    setTimeout(function() {
-      if (siteExploded) {
-        document.getElementById("yarcheAftermath").classList.add("show");
+    document.getElementById("boomTotalLbl").innerText = list.length;
+    document.getElementById("boomCountLbl").innerText = "0";
+
+    var elapsed = 340;
+    for (var j = 0; j < list.length; j++) {
+      (function(idx, target, delay) {
+        var isBig = target.id === "about" || target.id === "price" || target.id === "guestbook" || target.id === "tools" || target.id === "gallery";
+        var pwr = target.id === "yarcheBox" ? 2.4 : (isBig ? 1.85 : 1.05);
+        boomTimers.push(setTimeout(function() {
+          detonateElement(target, cx, cy, pwr, idx, list.length);
+        }, delay));
+      })(j, list[j].el, elapsed);
+
+      // Ускорение цепной реакции: от 140мс до 32мс!
+      var step = Math.max(32, 140 - j * 4);
+      elapsed += step;
+    }
+
+    // ФИНАЛЬНЫЙ МЕГА-ВЗРЫВ ВСЕГО САЙТА
+    boomTimers.push(setTimeout(function() {
+      if (!siteExploded) return;
+      var fcx = window.innerWidth / 2;
+      var fcy = window.innerHeight / 2;
+
+      playMegaBoom();
+      try { if (navigator.vibrate) navigator.vibrate([160, 40, 280, 40, 140]); } catch (e) {}
+      boomFlashAlpha = 0.55;
+      screenShake = 38;
+
+      spawnCanvasBlast(fcx, fcy, 4.2, "#ffff00");
+      spawnCanvasBlast(fcx * 0.5, fcy * 0.6, 2.8, "#ff00ff");
+      spawnCanvasBlast(fcx * 1.5, fcy * 1.2, 2.8, "#00ffff");
+      stampBoomEmoji(fcx, fcy, 120);
+      stampBoomEmoji(fcx * 0.45, fcy * 0.55, 80);
+      stampBoomEmoji(fcx * 1.55, fcy * 0.75, 82);
+      stampBoomEmoji(fcx * 0.65, fcy * 1.35, 76);
+
+      // Добиваем оставшиеся контейнеры целиком
+      var leftovers = document.querySelectorAll("#main > table, .superTable > tbody > tr > td");
+      for (var k = 0; k < leftovers.length; k++) {
+        var lel = leftovers[k];
+        savedPieces.push({ el: lel, tr: lel.style.transform, op: lel.style.opacity });
+        lel.classList.add("piece-blown");
+        lel.style.transform = "translate3d(" + ((Math.random() - 0.5) * 900).toFixed(0) + "px," + (250 + Math.random() * 500).toFixed(0) + "px,0) rotate(" + ((Math.random() - 0.5) * 200).toFixed(0) + "deg) scale(0.3)";
+        lel.style.opacity = "0";
       }
-    }, 1050);
+
+      emberMode = true;
+    }, elapsed + 120));
+
+    boomTimers.push(setTimeout(function() {
+      if (!siteExploded) return;
+      document.getElementById("boomHud").classList.remove("show");
+      document.getElementById("yarcheAftermath").classList.add("show");
+    }, elapsed + 920));
   }
 
   function rebuildSite() {
     siteExploded = false;
+    emberMode = false;
+    for (var t = 0; t < boomTimers.length; t++) clearTimeout(boomTimers[t]);
+    boomTimers = [];
+
+    var btn = document.getElementById("yarcheBtn");
+    if (btn) btn.classList.remove("armed");
+    document.getElementById("boomHud").classList.remove("show");
     document.getElementById("yarcheAftermath").classList.remove("show");
-    document.getElementById("boomRing").classList.remove("fire");
+
+    var stamps = document.querySelectorAll(".boom-stamp");
+    for (var s = 0; s < stamps.length; s++) {
+      if (stamps[s].parentNode) stamps[s].parentNode.removeChild(stamps[s]);
+    }
 
     for (var i = 0; i < savedPieces.length; i++) {
       var item = savedPieces[i];
+      item.el.classList.remove("piece-primed");
+      item.el.classList.remove("piece-blown");
       item.el.style.transform = item.tr || "";
       item.el.style.opacity = item.op || "";
-      (function(el) {
-        setTimeout(function() { el.classList.remove("exploded-piece"); }, 1300);
-      })(item.el);
     }
     savedPieces = [];
-    document.getElementById("logMsg").innerHTML = "🔧 Сайт склеен синей изолентой! Вроде держится...";
+    boomParticles = [];
+    boomRings = [];
+    boomFlashAlpha = 0;
+    screenShake = 0;
+    var mainEl = document.getElementById("main");
+    if (mainEl && !gyroOn && !spinDemoOn) mainEl.style.transform = "";
+
+    document.getElementById("logMsg").innerHTML = "🔧 Сайт склеен синей изолентой! Больше не трогай кнопку Ярче!";
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 </ScRiPt>
