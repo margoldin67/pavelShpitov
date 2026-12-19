@@ -34,6 +34,7 @@
   }
 
   body {
+    position: relative;
     margin: 0 !important;
     padding: 4px !important;
     color: #00ff00 !important;
@@ -600,6 +601,126 @@
     padding: 16px;
     box-shadow: 0 0 36px #ff3300, 8px 8px 0 #000;
     color: #fff;
+  }
+
+  /* ===== СИНЯЯ ИЗОЛЕНТА (РЕМОНТ ПОСЛЕ ВЗРЫВА!) ===== */
+  .piece-return {
+    transition: transform 0.72s cubic-bezier(0.22, 1.35, 0.42, 1), opacity 0.45s ease-out, filter 0.55s ease-out !important;
+  }
+
+  #tapeLayer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    min-height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 99990;
+  }
+
+  .blue-tape {
+    position: absolute;
+    height: 46px;
+    pointer-events: none;
+    opacity: 0.94;
+    background:
+      repeating-linear-gradient(90deg, rgba(255,255,255,0.06) 0px, rgba(255,255,255,0.06) 6px, rgba(0,0,0,0.08) 6px, rgba(0,0,0,0.08) 12px),
+      linear-gradient(180deg, #4da6ff 0%, #0055ff 22%, #0038cc 55%, #00238a 86%, #001455 100%);
+    border-top: 2px solid rgba(180, 225, 255, 0.65);
+    border-bottom: 2px solid rgba(0, 10, 45, 0.7);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.55), inset 0 6px 8px rgba(255,255,255,0.22);
+    clip-path: polygon(
+      0% 8%, 2% 0%, 98% 0%, 100% 10%,
+      99% 28%, 100% 48%, 98% 66%, 100% 86%, 98% 100%,
+      2% 100%, 0% 88%, 1% 64%, 0% 42%, 2% 24%
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Courier New", monospace;
+    font-weight: bold;
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: rgba(255, 255, 255, 0.85);
+    text-shadow: 1px 1px 0 #001144;
+    transform-origin: center center;
+    animation: tapeSlap 0.28s cubic-bezier(0.15, 1.4, 0.35, 1) both;
+  }
+  .blue-tape.thick {
+    height: 68px;
+    font-size: 15px;
+  }
+  .blue-tape.mega {
+    height: 86px;
+    font-size: 17px;
+  }
+  @keyframes tapeSlap {
+    0% { transform: var(--tr) scale(1.65); opacity: 0; }
+    65% { transform: var(--tr) scale(0.95); opacity: 1; }
+    100% { transform: var(--tr) scale(1); opacity: 0.94; }
+  }
+
+  .tape-roll {
+    position: absolute;
+    z-index: 99991;
+    pointer-events: none;
+    filter: drop-shadow(5px 8px 6px rgba(0,0,0,0.65));
+    transform-origin: center center;
+    animation: rollSlam 0.45s cubic-bezier(0.16, 1.35, 0.3, 1) both;
+  }
+  @keyframes rollSlam {
+    0% { transform: var(--tr) scale(2.2) rotate(-180deg); opacity: 0; }
+    70% { transform: var(--tr) scale(0.92) rotate(12deg); opacity: 1; }
+    100% { transform: var(--tr) scale(1) rotate(0deg); opacity: 1; }
+  }
+
+  #tapeRollOverlay {
+    display: none;
+    position: fixed;
+    left: 50%;
+    top: 42%;
+    z-index: 100008;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    filter: drop-shadow(0 0 22px rgba(0, 119, 255, 0.9));
+  }
+  #tapeRollOverlay.rolling {
+    display: block;
+    animation: giantRollAcross 1.15s ease-in-out forwards;
+  }
+  @keyframes giantRollAcross {
+    0% { left: -120px; transform: translate(-50%, -50%) rotate(0deg) scale(1.1); opacity: 1; }
+    45% { left: 50%; transform: translate(-50%, -50%) rotate(380deg) scale(1.3); opacity: 1; }
+    100% { left: calc(100vw + 140px); transform: translate(-50%, -50%) rotate(760deg) scale(1.0); opacity: 0.9; }
+  }
+
+  #peelTapeBtn {
+    display: none;
+    position: fixed;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100002;
+    padding: 7px 14px;
+    background: linear-gradient(180deg, #3399ff, #0033cc);
+    color: #ffff00;
+    border: 4px outset #99ddff;
+    font-family: Impact, sans-serif;
+    font-size: 14px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    box-shadow: 4px 4px 0 #000;
+    white-space: nowrap;
+  }
+  #peelTapeBtn.show {
+    display: inline-block;
+  }
+  @media (max-width: 820px) {
+    .blue-tape { height: 34px; font-size: 10px; }
+    .blue-tape.thick { height: 48px; font-size: 11px; }
+    .blue-tape.mega { height: 58px; font-size: 12px; }
+    #peelTapeBtn { font-size: 12px; padding: 6px 10px; }
   }
   .yarcheLink {
     display: inline-block;
@@ -1346,6 +1467,21 @@
     !!! ВНИМАНИЕ !!! Вы находитесь на самом ужасно свёрстанном сайте года &nbsp;★&nbsp; Не забудьте погладить кота &nbsp;★&nbsp; Сделано с любовью, болью и &lt;table&gt; &nbsp;★&nbsp; Нажмите «СДЕЛАТЬ ЕЩЁ ХУЖЕ» если вам мало &nbsp;★&nbsp; Подпишитесь на нашу газету в почтовом ящике во дворе &nbsp;★&nbsp;
   </marquee>
 </div>
+
+<!-- СЛОЙ СИНЕЙ ИЗОЛЕНТЫ, МОТОК И КНОПКА СНЯТИЯ -->
+<div id="tapeLayer"></div>
+<div id="tapeRollOverlay">
+  <svg width="130" height="130" viewBox="0 0 130 130">
+    <circle cx="65" cy="65" r="60" fill="#0044dd" stroke="#001a66" stroke-width="4"/>
+    <circle cx="65" cy="65" r="52" fill="none" stroke="#66b3ff" stroke-width="3" opacity="0.7"/>
+    <circle cx="65" cy="65" r="44" fill="none" stroke="#002299" stroke-width="2" opacity="0.6"/>
+    <circle cx="65" cy="65" r="36" fill="none" stroke="#99ccff" stroke-width="2" opacity="0.5"/>
+    <circle cx="65" cy="65" r="24" fill="#d2b48c" stroke="#7a5a33" stroke-width="4"/>
+    <circle cx="65" cy="65" r="16" fill="#4e371f"/>
+    <path d="M 18 40 A 52 52 0 0 1 82 14" stroke="#b3ddff" stroke-width="6" fill="none" stroke-linecap="round" opacity="0.55"/>
+  </svg>
+</div>
+<div id="peelTapeBtn" onclick="peelAllTape()">✂️ ОТОРВАТЬ ИЗОЛЕНТУ (риск)</div>
 
 <!-- ЭФФЕКТ ЦЕПНОГО ВЗРЫВА И ЭКРАН ПОСЛЕ ВЗРЫВА -->
 <canvas id="boomCanvas"></canvas>
@@ -2232,6 +2368,8 @@
     if (siteExploded) return;
     siteExploded = true;
     emberMode = false;
+    clearTapeTimers();
+    document.getElementById("peelTapeBtn").classList.remove("show");
     boomParticles = [];
     boomRings = [];
     savedPieces = [];
@@ -2255,6 +2393,7 @@
     // Собираем ОТДЕЛЬНЫЕ кнопки, баннеры, карточки и блоки (сначала мелочь, потом всё остальное!)
     var raw = document.querySelectorAll(
       ".btn3d, .badge88, .brokenPhoto, #fakePopup, #skrepysh, .aaa, .bbb, .ccc, .ddd, " +
+      ".blue-tape, .tape-roll, " +
       "svg, pre, h1, #about, #price, #gallery, #tools, #game, #guestbook, #chat, #bottomTicker, #yarcheBox"
     );
 
@@ -2334,6 +2473,169 @@
     }, elapsed + 920));
   }
 
+  var tapeTimers = [];
+
+  function playTapeRipSound() {
+    try {
+      ensureAudio();
+      var now = audioCtx.currentTime;
+      var len = Math.floor(audioCtx.sampleRate * 0.11);
+      var buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+      var d = buf.getChannelData(0);
+      for (var i = 0; i < len; i++) {
+        d[i] = (Math.random() * 2 - 1) * (1 - i / len) * 0.8;
+      }
+      var ns = audioCtx.createBufferSource();
+      ns.buffer = buf;
+      var flt = audioCtx.createBiquadFilter();
+      flt.type = "highpass";
+      flt.frequency.setValueAtTime(1100 + Math.random() * 900, now);
+      var g = audioCtx.createGain();
+      g.gain.setValueAtTime(0.14, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+      ns.connect(flt);
+      flt.connect(g);
+      g.connect(audioCtx.destination);
+      ns.start(now);
+    } catch (e) {}
+  }
+
+  function makeTapeRollSvg(size) {
+    return (
+      '<svg width="' + size + '" height="' + size + '" viewBox="0 0 130 130">' +
+      '<rect x="65" y="95" width="75" height="26" fill="#0055ff" transform="rotate(-12 65 108)" opacity="0.92"/>' +
+      '<circle cx="65" cy="65" r="58" fill="#0044dd" stroke="#001a66" stroke-width="4"/>' +
+      '<circle cx="65" cy="65" r="49" fill="none" stroke="#66b3ff" stroke-width="3" opacity="0.72"/>' +
+      '<circle cx="65" cy="65" r="40" fill="none" stroke="#002299" stroke-width="2" opacity="0.65"/>' +
+      '<circle cx="65" cy="65" r="32" fill="none" stroke="#99ccff" stroke-width="2" opacity="0.5"/>' +
+      '<circle cx="65" cy="65" r="23" fill="#d2b48c" stroke="#7a5a33" stroke-width="4"/>' +
+      '<circle cx="65" cy="65" r="15" fill="#4e371f"/>' +
+      '<path d="M 18 40 A 52 52 0 0 1 82 14" stroke="#b3ddff" stroke-width="6" fill="none" stroke-linecap="round" opacity="0.55"/>' +
+      '</svg>'
+    );
+  }
+
+  function clearTapeTimers() {
+    for (var i = 0; i < tapeTimers.length; i++) clearTimeout(tapeTimers[i]);
+    tapeTimers = [];
+  }
+
+  function peelAllTape() {
+    clearTapeTimers();
+    var layer = document.getElementById("tapeLayer");
+    if (layer) layer.innerHTML = "";
+    document.getElementById("peelTapeBtn").classList.remove("show");
+    playTapeRipSound();
+    document.getElementById("logMsg").innerHTML = "😬 Изолента оторвана! Теперь всё держится на честном слове...";
+  }
+
+  function applyBlueTape() {
+    clearTapeTimers();
+    var layer = document.getElementById("tapeLayer");
+    if (!layer) return;
+    layer.innerHTML = "";
+
+    var docH = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight, 1200);
+    layer.style.height = docH + "px";
+
+    // Прокатываем гигантский моток изоленты по экрану
+    var overlay = document.getElementById("tapeRollOverlay");
+    overlay.classList.remove("rolling");
+    void overlay.offsetWidth;
+    overlay.classList.add("rolling");
+    tapeTimers.push(setTimeout(function() {
+      overlay.classList.remove("rolling");
+    }, 1250));
+
+    // Огромные полосы синей изоленты крест-накрест (буквально на пол-сайта!)
+    var notes = [
+      "СИНЯЯ ИЗОЛЕНТА",
+      "НЕ ТРОГАТЬ!",
+      "ПОЧИНЕНО НА ВЕКА",
+      "ГАРАНТИЯ ДО ОБЕДА",
+      "УДЕРЖИВАЕТ <TABLE>",
+      "ОСТОРОЖНО: ВЕРСТКА",
+      "СДЕЛАНО НА СОВЕСТЬ",
+      "СИЛА СИНЯЯ 100%",
+      "",
+      ""
+    ];
+
+    var strips = [
+      { top: 20, left: -8, width: 116, rot: -6, cls: "mega" },
+      { top: 110, left: -6, width: 112, rot: 7, cls: "thick" },
+      { top: 215, left: -10, width: 118, rot: -4, cls: "mega" },
+      { top: 340, left: -8, width: 115, rot: 11, cls: "thick" },
+      { top: 470, left: -6, width: 114, rot: -13, cls: "mega" },
+      { top: 610, left: -8, width: 116, rot: 5, cls: "thick" },
+      { top: 760, left: -5, width: 110, rot: -8, cls: "thick" },
+      { top: 920, left: -8, width: 116, rot: 9, cls: "mega" },
+      { top: 1090, left: -6, width: 112, rot: -5, cls: "thick" },
+      { top: 1280, left: -8, width: 116, rot: 6, cls: "thick" },
+      { top: 1500, left: -6, width: 114, rot: -9, cls: "mega" },
+      { top: 1730, left: -8, width: 116, rot: 4, cls: "thick" },
+      // Диагональные перекрёстные полосы
+      { top: 180, left: -12, width: 70, rot: 38, cls: "thick" },
+      { top: 260, left: 42, width: 70, rot: -36, cls: "thick" },
+      { top: 560, left: -10, width: 76, rot: -32, cls: "mega" },
+      { top: 650, left: 36, width: 76, rot: 30, cls: "thick" },
+      { top: 1000, left: -8, width: 72, rot: 28, cls: "thick" },
+      { top: 1160, left: 36, width: 74, rot: -26, cls: "mega" }
+    ];
+
+    for (var i = 0; i < strips.length; i++) {
+      (function(idx, cfg) {
+        if (cfg.top > docH + 40) return;
+        tapeTimers.push(setTimeout(function() {
+          var div = document.createElement("div");
+          div.className = "blue-tape " + cfg.cls;
+          div.style.top = cfg.top + "px";
+          div.style.left = cfg.left + "%";
+          div.style.width = cfg.width + "%";
+          div.style.setProperty("--tr", "rotate(" + cfg.rot + "deg)");
+          div.style.transform = "rotate(" + cfg.rot + "deg)";
+          div.innerText = notes[idx % notes.length];
+          layer.appendChild(div);
+          playTapeRipSound();
+          try { if (navigator.vibrate) navigator.vibrate(18); } catch (e) {}
+        }, 120 + idx * 95));
+      })(i, strips[i]);
+    }
+
+    // Приклеенные мотки синей изоленты прямо поверх сайта!
+    var rolls = [
+      { top: 45, left: "6%", size: 84, rot: -18 },
+      { top: 245, right: "4%", size: 102, rot: 22 },
+      { top: 520, left: "42%", size: 92, rot: -35 },
+      { top: 840, right: "8%", size: 96, rot: 14 },
+      { top: 1180, left: "5%", size: 88, rot: -24 },
+      { top: 1580, right: "10%", size: 90, rot: 30 }
+    ];
+
+    for (var r = 0; r < rolls.length; r++) {
+      (function(idx, rcfg) {
+        if (rcfg.top > docH - 60) return;
+        tapeTimers.push(setTimeout(function() {
+          var box = document.createElement("div");
+          box.className = "tape-roll";
+          box.style.top = rcfg.top + "px";
+          if (rcfg.left) box.style.left = rcfg.left;
+          if (rcfg.right) box.style.right = rcfg.right;
+          box.style.setProperty("--tr", "rotate(" + rcfg.rot + "deg)");
+          box.style.transform = "rotate(" + rcfg.rot + "deg)";
+          box.innerHTML = makeTapeRollSvg(rcfg.size);
+          layer.appendChild(box);
+          playTapeRipSound();
+        }, 320 + idx * 240));
+      })(r, rolls[r]);
+    }
+
+    tapeTimers.push(setTimeout(function() {
+      document.getElementById("peelTapeBtn").classList.add("show");
+      document.getElementById("logMsg").innerHTML = "🔧 Сайт скреплён синей изолентой! Потрачено 18 полос и 6 мотков!";
+    }, 1800));
+  }
+
   function rebuildSite() {
     siteExploded = false;
     emberMode = false;
@@ -2350,12 +2652,17 @@
       if (stamps[s].parentNode) stamps[s].parentNode.removeChild(stamps[s]);
     }
 
+    // Возвращаем все взорванные куски с пружинкой
     for (var i = 0; i < savedPieces.length; i++) {
       var item = savedPieces[i];
       item.el.classList.remove("piece-primed");
       item.el.classList.remove("piece-blown");
+      item.el.classList.add("piece-return");
       item.el.style.transform = item.tr || "";
       item.el.style.opacity = item.op || "";
+      (function(el) {
+        setTimeout(function() { el.classList.remove("piece-return"); }, 820);
+      })(item.el);
     }
     savedPieces = [];
     boomParticles = [];
@@ -2365,8 +2672,11 @@
     var mainEl = document.getElementById("main");
     if (mainEl && !gyroOn && !spinDemoOn) mainEl.style.transform = "";
 
-    document.getElementById("logMsg").innerHTML = "🔧 Сайт склеен синей изолентой! Больше не трогай кнопку Ярче!";
+    document.getElementById("logMsg").innerHTML = "🧻 ПРИМОТАНО... Подожди, мотаю синюю изоленту!!";
     window.scrollTo({ top: 0, behavior: "smooth" });
+
+    // Заклеиваем пол-сайта синей изолентой и мотками!
+    tapeTimers.push(setTimeout(applyBlueTape, 260));
   }
 </ScRiPt>
 
