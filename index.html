@@ -1,0 +1,1127 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD УЖАСНЫЙ ХТМЛ 1.0 //RU" "http://я-забыл-как-делать-сайты.invalid">
+<hTmL lAnG="ru-en-klingon">
+<hEaD>
+<mEtA ChArSeT="utf-8">
+<mEtA nAmE="author" cOnTeNt="ВАСЯН И КОТ БАРСИК (2003-2099)">
+<mEtA NaMe="description" CoNtEnT="САМЫЙ ЛУЧШИЙ САЙТ ВО ВСЕЛЕННОЙ НЕ ЗАКРЫВАЙТЕ ПОЖАЛУЙСТА ТУТ ЕСТЬ ВСЁ!!!">
+<mEtA name="keywords" content="сайт, лучший, скачть, обои, приколы, рефераты, бесплатно, смс, регистрация, html, div, table, marquee, comic sans, васян">
+<tItLe>★☆★ ДОБРО ПОЖАЛОВАТЬ НА ХОМПАГУ ВАСЯНА v2.FINAL_FIX_2_ГОТОВО_точно ★☆★</tItLe>
+
+<!-- TODO: переписать в 2005 году (не переписал) -->
+<!-- НЕ УДАЛЯТЬ ЭТОТ СТИЛЬ ИНАЧЕ КНОПКА "СКАЧАТЬ ОБОИ" УЛЕТИТ В КОСМОС -->
+<StYlE type="text/css">
+  body {
+    margin: 0 !important;
+    padding: 4px !important;
+    color: #00ff00 !important;
+    font-family: "Comic Sans MS", "Comic Sans", "Papyrus", cursive !important;
+    background-color: #330066;
+    background-image:
+      repeating-linear-gradient(45deg, #2b0057 0px, #2b0057 12px, #003322 12px, #003322 24px),
+      repeating-linear-gradient(-45deg, rgba(255, 0, 255, 0.25) 0px, rgba(255, 0, 255, 0.25) 8px, rgba(255, 255, 0, 0.2) 8px, rgba(255, 255, 0, 0.2) 16px);
+    overflow-x: scroll;
+    cursor: crosshair;
+  }
+
+  /* Умышленно ужасные классы */
+  .aaa { border: 6px ridge #ff00ff !important; background: #ffff00 !important; color: #ff0000 !important; }
+  .bbb { border: 5px groove #00ffff; background: linear-gradient(135deg, #ff00aa, #ffff00, #00ffaa, #0044ff); color: #000 !important; }
+  .ccc { transform: rotate(-0.8deg); box-shadow: 7px 9px 0px #ff00ff, -5px -4px 0px #00ffff; }
+  .ddd { transform: rotate(0.9deg); box-shadow: -6px 7px 0px #00ff00, 6px -6px 0px #ff6600; }
+
+  .miGalka {
+    animation: mig 1.3s steps(2, start) infinite;
+  }
+  @keyframes mig {
+    0% { opacity: 1; }
+    50% { opacity: 0.25; }
+    100% { opacity: 1; }
+  }
+
+  .raduga {
+    animation: hue 5s linear infinite;
+  }
+  @keyframes hue {
+    0% { filter: hue-rotate(0deg); }
+    100% { filter: hue-rotate(360deg); }
+  }
+
+  .shatay {
+    display: inline-block;
+    animation: wobble 2.4s ease-in-out infinite;
+  }
+  @keyframes wobble {
+    0%, 100% { transform: rotate(-3deg) translateY(0px); }
+    50% { transform: rotate(3deg) translateY(-3px); }
+  }
+
+  .btn3d {
+    display: inline-block;
+    padding: 5px 10px;
+    margin: 3px;
+    font-family: Impact, "Arial Black", "Comic Sans MS", sans-serif !important;
+    font-size: 14px;
+    color: #ffff00 !important;
+    background: linear-gradient(180deg, #ff00cc, #660099);
+    border-top: 4px solid #ffffff;
+    border-left: 4px solid #ffffff;
+    border-right: 4px solid #220033;
+    border-bottom: 4px solid #220033;
+    text-decoration: underline wavy #00ff00;
+    cursor: pointer;
+    letter-spacing: 1px;
+  }
+  .btn3d:hover {
+    background: linear-gradient(0deg, #00ff00, #0055ff);
+    color: #ff0000 !important;
+    transform: scale(1.09) rotate(-2deg);
+  }
+
+  /* Глобально ломаем почти все элементы */
+  p { text-shadow: 1px 1px 0px #000000; }
+  table td { vertical-align: top; }
+  input, select, textarea {
+    font-family: "Courier New", monospace;
+    background: #ffffcc;
+    color: #660000;
+    border: 3px inset #ff00ff;
+  }
+
+  /* Фейковая иконка 88x31 */
+  .badge88 {
+    display: inline-block;
+    width: 112px;
+    padding: 3px 4px;
+    margin: 2px;
+    font-family: "Courier New", monospace;
+    font-size: 10px;
+    font-weight: bold;
+    line-height: 1.1;
+    text-align: center;
+    border: 2px outset #fff;
+    text-transform: uppercase;
+  }
+
+  /* Режим ХАКЕР */
+  body.hacker {
+    background: #000000 !important;
+    background-image: none !important;
+    color: #00ff00 !important;
+    font-family: "Courier New", monospace !important;
+  }
+  body.hacker table, body.hacker div, body.hacker td {
+    background-color: #001100 !important;
+    background-image: none !important;
+    color: #00ff00 !important;
+    border-color: #00ff00 !important;
+  }
+
+  /* Режим ЕЩЁ ХУЖЕ */
+  body.worse * {
+    transform: skewX(-2deg);
+    letter-spacing: 1.5px;
+    word-spacing: 6px;
+  }
+  body.worse {
+    filter: contrast(1.25) saturate(1.8);
+  }
+
+  /* Плавающий скрепыш */
+  #skrepysh {
+    position: fixed;
+    right: 12px;
+    bottom: 44px;
+    z-index: 99999;
+    width: 165px;
+    background: #ffffaa;
+    color: #0000ff !important;
+    border: 4px outset #ff0000;
+    padding: 6px;
+    font-size: 11px;
+    font-family: "Times New Roman", serif !important;
+    box-shadow: 6px 6px 0px #000;
+    transform: rotate(2deg);
+  }
+
+  /* Бегущий подвал */
+  #bottomTicker {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 99998;
+    background: #ff0000;
+    color: #ffff00;
+    border-top: 3px dashed #00ff00;
+    font-family: Impact, sans-serif;
+    font-size: 14px;
+    padding: 2px 0;
+  }
+
+  /* Ненавязчивый фейковый поп-ап */
+  #fakePopup {
+    position: fixed;
+    top: 14px;
+    right: 14px;
+    z-index: 100000;
+    width: 240px;
+    background: #c0c0c0;
+    color: #000000;
+    border-top: 3px solid #fff;
+    border-left: 3px solid #fff;
+    border-right: 3px solid #404040;
+    border-bottom: 3px solid #404040;
+    box-shadow: 8px 8px 0 rgba(0,0,0,0.8);
+    font-family: "MS Sans Serif", Tahoma, sans-serif;
+    font-size: 12px;
+  }
+
+  /* Сломанные рамки галереи */
+  .brokenPhoto {
+    border: 4px inset #999;
+    background: #ffffff;
+    color: #000000;
+    padding: 4px;
+    text-align: center;
+    font-size: 11px;
+    font-family: "Times New Roman", serif;
+  }
+</StYlE>
+</hEaD>
+
+<bOdY BgCoLoR="#330066" tExT="#00ff00" LiNk="#ffff00" VlInK="#ff00ff" AlInK="#00ffff" leftmargin="0" topmargin="0">
+
+<!-- Дублирующиеся ID — классика жанра! -->
+<CeNtEr id=main>
+
+  <!-- Фейковое системное окно "ВЫ ВЫИГРАЛИ НИЧЕГО" -->
+  <DiV id="fakePopup">
+    <DiV style="background:linear-gradient(90deg,#000080,#1084d0);color:#fff;padding:3px 6px;font-weight:bold;display:flex;justify-content:space-between;align-items:center;">
+      <span>⚠️ СРОЧНОЕ СООБЩЕНИЕ.exe</span>
+      <span onclick="document.getElementById('fakePopup').style.display='none'" style="background:#c0c0c0;color:#000;border:2px outset #fff;padding:0 5px;cursor:pointer;font-weight:bold;">X</span>
+    </DiV>
+    <DiV style="padding:8px;text-align:center;color:#000;">
+      <b style="color:#ff0000;font-size:14px;">ПОЗДРАВЛЯЕМ!!!</b><br>
+      Вы — <span id="luckyNum">1 000 000</span>-й посетитель!<br>
+      Вы выиграли: <u>НИЧЕГО</u> и респект от кота!<br><br>
+      <div onclick="document.getElementById('fakePopup').style.display='none'; document.getElementById('logMsg').innerHTML='🎉 Вы забрали НИЧЕГО. Доставка никогда.';" style="display:inline-block;background:#c0c0c0;border:2px outset #fff;padding:3px 10px;cursor:pointer;">ПОЛУЧИТЬ НИЧЕГО</div>
+    </DiV>
+  </DiV>
+
+  <!-- НЕПРАВИЛЬНАЯ ШАПКА НА ТАБЛИЦАХ И MARQUEE -->
+  <tAbLe width="99%" border="8" bordercolor="#ff00ff" cellpadding="6" cellspacing="5" bgcolor="#000080" style="border-style:outset;background:repeating-linear-gradient(90deg,#000080,#000080 20px,#660066 20px,#660066 40px);">
+    <tR>
+      <tD align="center">
+        <MaRqUeE behavior="alternate" scrollamount="7" bgcolor="#ff0000" style="border:4px dotted #ffff00;padding:4px;">
+          <FoNt face="Impact" size="7" color="#ffff00"><B><I><U>★ ДОБРО ПОЖАЛОВАТЬ НА МОЮ ХОМПАГУ ★</U></I></B></FoNt>
+        </MaRqUeE>
+        <Br>
+        <span style="font-size:11px;background:#ffff00;color:#000;padding:2px 6px;border:2px dashed #f00;">
+          <b class="miGalka">🚧 ВНИМАНИЕ!! САЙТ В СТАДИИ РАЗРАБОТКИ С 2003 ГОДА 🚧</b>
+        </span>
+        &nbsp;&nbsp;&nbsp;
+        <span style="font-size:13px;background:#00ff00;color:#0000ff;padding:2px 6px;border:2px double #ff00ff;">
+          <b>ЛУЧШЕ ВСЕГО СМОТРИТСЯ В INTERNET EXPLORER 5.5 (800×600)</b>
+        </span>
+        <H1 style="margin:6px 0;font-family:'Papyrus',fantasy;font-size:34px;color:#00ffff;text-shadow:3px 3px #ff0000,-2px -2px #ffff00;" class="raduga">
+          <i><u>~~*СаЙт ВаСяНа*~~ (оФиЦиАлЬнЫй)</u></i>
+        </H1>
+        <H6 style="margin:0;color:#ffcc00;font-size:16px;">заголовок h6 но он больше чем p потому что почему бы и нет</H6>
+        <p id="logMsg" style="background:#000;color:#0f0;border:2px solid #0f0;display:inline-block;padding:2px 8px;margin:5px 0;font-family:'Courier New';font-size:12px;">
+          [ЛОГ]: сайт загрузился. потерь почти нет.
+        </p>
+      </tD>
+    </tR>
+    <tR bgcolor="#ffcc00">
+      <tD align="center" style="border:4px dashed #0000ff;">
+        <!-- Навигация без <nav> и без <a>/button -->
+        <div class="btn3d" onclick="jumpTo('about')">🏠 ГЛАВНАЯ (НЕ РАБОТАЕТ?)</div>
+        <div class="btn3d" onclick="jumpTo('price')">💰 ПРАЙС-ЛИСТ</div>
+        <div class="btn3d" onclick="jumpTo('gallery')">🖼️ ФОТКИ 2004</div>
+        <div class="btn3d" onclick="jumpTo('tools')">🧪 СУПЕР-ГАДЖЕТЫ</div>
+        <div class="btn3d" onclick="jumpTo('game')">🎮 ПОЙМАЙ КНОПКУ</div>
+        <div class="btn3d" onclick="jumpTo('guestbook')">📖 ГОСТЕВАЯ КНИГА</div>
+        <div class="btn3d" onclick="jumpTo('chat')">💬 ЧАТИК</div>
+        <div class="btn3d" onclick="toggleHacker()" style="background:linear-gradient(#003300,#009900);">🕶️ РЕЖИМ ХАКЕР</div>
+        <div class="btn3d" onclick="toggleWorse()" style="background:linear-gradient(#ff6600,#ff0000);">🔥 СДЕЛАТЬ ЕЩЁ ХУЖЕ</div>
+        <div class="btn3d" onclick="playRingtone()" style="background:linear-gradient(#0000ff,#00ccff);color:#000 !important;">🔊 ПОЛИФОНИЯ</div>
+      </tD>
+    </tR>
+  </tAbLe>
+
+  <Br><Br>
+
+  <!-- Нарочно вложенный стиль ПРЯМО В BODY -->
+  <style>
+    .superTable td { border: 3px double #ff00ff; }
+  </style>
+
+  <!-- ОСНОВНАЯ ТАБЛИЦА ВЁРСТКИ (вложенность 4 уровня!) -->
+  <TaBlE width="99%" cellpadding="4" cellspacing="6" border="7" bordercolor="#00ffff" class="superTable" bgcolor="#112244">
+    <tR>
+
+      <!-- ================= ЛЕВАЯ КОЛОНКА ================= -->
+      <tD width="220" bgcolor="#440044" style="border:6px ridge #ffff00;">
+
+        <!-- Счётчик посещений -->
+        <table width="100%" border="4" bgcolor="#000000" bordercolor="#00ff00" cellpadding="4">
+          <tr><td align="center">
+            <font color="#ff00ff" face="Arial Black" size="2"><u>СЧЁТЧИК ПОСЕТИТЕЛЕЙ</u></font><br>
+            <div id="hitCounter" style="font-family:'Courier New';font-size:28px;font-weight:bold;color:#00ff00;background:#002200;border:3px inset #00ff00;letter-spacing:4px;margin:4px 0;">
+              004209
+            </div>
+            <div onclick="bumpCounter()" class="btn3d" style="font-size:10px;padding:2px 5px;">НАКРУТИТЬ +1</div>
+            <br><small style="color:#aaa;">(без СМС и мам)</small>
+          </td></tr>
+        </table>
+
+        <br>
+
+        <!-- Часы -->
+        <div class="aaa ddd" style="padding:5px;text-align:center;">
+          <b style="font-size:12px;">⏰ ТОЧНОЕ ВРЕМЯ В ВАШЕМ ОКНЕ:</b><br>
+          <span id="uglyClock" style="font-family:'Courier New';font-size:20px;color:#0000ff;font-weight:bold;">--:--:--</span><br>
+          <small style="color:#000;">часовой пояс: "ДА"</small>
+        </div>
+
+        <br>
+
+        <!-- Статус ICQ -->
+        <table width="100%" border="3" bgcolor="#ccffcc" bordercolor="#008000" cellpadding="4">
+          <tr><td style="color:#000;font-family:'Times New Roman';font-size:13px;">
+            <b style="color:#ff0000;">🌼 МОЙ ICQ:</b> <u>123-456-Кот</u><br>
+            <b>Статус:</b> <span class="shatay">🥟 Ем пельмени</span><br>
+            <b>Настроение:</b> <i>непонятное (как всегда)</i><br>
+            <b>Пью:</b> чай с бутербродом<br>
+            <hr color="red" size="3">
+            <marquee scrollamount="3" bgcolor="#000" style="color:#0ff;font-size:11px;">
+              ♪♫ СЕЙЧАС ИГРАЕТ: Скрип стула (Remix 2004).mp3 ♪♫
+            </marquee>
+          </td></tr>
+        </table>
+
+        <br>
+
+        <!-- Погода на вчера -->
+        <table width="100%" border="5" bgcolor="#00ffff" bordercolor="#ff0000" cellpadding="4" class="ccc">
+          <tr><td align="center" style="color:#000080;">
+            <b>☁️ ПОГОДА НА ВЧЕРА:</b><br>
+            <font size="6">🌦️⚡❄️</font><br>
+            <b>Температура:</b> от -4 до +37°C<br>
+            <b>Ветер:</b> дует в лицо<br>
+            <b>Давление:</b> есть (немного)<br>
+            <small>прогноз сгенерирован дедом</small>
+          </td></tr>
+        </table>
+
+        <br>
+
+        <!-- Опрос дня -->
+        <table width="100%" border="4" bgcolor="#ff99cc" bordercolor="#6600cc" cellpadding="5" id="main">
+          <tr><td style="color:#000;font-size:12px;">
+            <b style="color:#000080;font-size:14px;">📊 ОПРОС ДНЯ:</b><br>
+            <i>Какой тег HTML самый душевный?</i><br><br>
+            <input type="radio" name="poll" value="marquee" checked> &lt;marquee&gt; (классика)<br>
+            <input type="radio" name="poll" value="font"> &lt;font color="lime"&gt;<br>
+            <input type="radio" name="poll" value="center"> &lt;center&gt; (по центру души)<br>
+            <input type="radio" name="poll" value="table"> &lt;table&gt; (для всего)<br>
+            <input type="radio" name="poll" value="br"> 15 штук &lt;br&gt; подряд<br>
+            <br>
+            <div class="btn3d" style="font-size:11px;" onclick="votePoll()">ГОЛОСОВАТЬ!!!</div>
+            <div id="pollResult" style="margin-top:6px;background:#fff;border:2px solid #000;padding:4px;font-size:11px;">
+              marquee: <b>146%</b><div style="height:8px;width:95%;background:#f00;"></div>
+              table: <b>88%</b><div style="height:8px;width:65%;background:#00f;"></div>
+              остальное: <b>хз</b><div style="height:8px;width:30%;background:#0a0;"></div>
+            </div>
+          </td></tr>
+        </table>
+
+        <br>
+
+        <!-- СРОЧНЫЕ НОВОСТИ вертикальные -->
+        <table width="100%" border="4" bgcolor="#000000" bordercolor="#ffff00" cellpadding="4">
+          <tr><td>
+            <center><b style="color:#ff0000;" class="miGalka">🔥 СРОЧНО В НОМЕР 🔥</b></center>
+            <marquee direction="up" height="145" scrollamount="2" onmouseover="this.stop()" onmouseout="this.start()" style="color:#ffff00;font-size:12px;">
+              • Кот Барсик уронил кактус и сделал вид, что так и было.<br><br>
+              • Учёные доказали: если добавить ещё один &lt;div&gt;, всё точно починится.<br><br>
+              • Найден пульт от телевизора. Он был в холодильнике.<br><br>
+              • Сосед сверху освоил перфоратор уровня 80.<br><br>
+              • Новый хит: "Забыл пароль от почты 2008".<br><br>
+              • Пятница перенесена на завтра (шутка, плачу).
+            </marquee>
+          </td></tr>
+        </table>
+
+      </tD>
+
+      <!-- ================= ЦЕНТРАЛЬНАЯ КОЛОНКА ================= -->
+      <tD bgcolor="#220033" style="border:6px dashed #00ff00;">
+
+        <!-- Секция О СЕБЕ -->
+        <div id="about" style="background:linear-gradient(90deg,#ffff99,#ffccff,#ccffff);color:#000000;border:7px groove #ff0000;padding:10px;" class="ddd">
+          <h1 style="margin:0;color:#ff00ff;font-family:'Times New Roman';text-decoration:underline overline wavy #0000ff;font-size:26px;">
+            <span class="shatay">📝</span> ОБО МНЕ И МОЁМ ВЕЛИКОМ САЙТЕ
+          </h1>
+          <p style="font-size:15px;line-height:1.35;text-shadow:none;color:#000;">
+            <font face="Comic Sans MS" color="#cc0000" size="4"><b>ПрИвЕт</b></font>,
+            <font face="Papyrus" color="#006600" size="5"><i>гость дорогой</i></font>!!
+            Ты попал на <span style="background:#00ff00;color:#0000ff;border:1px solid #000;">самый красивый</span>,
+            <big><b><strike>продуманный</strike></b></big> <u>невероятно быстрый</u>
+            сайт, сделанный руками в <tt>БЛОКНОТЕ</tt> под <b><font color="#ff00aa">Windows XP</font></b>.
+            <br><br>
+            Здесь <font size="2">почти</font> <font size="5" color="#ff0000"><b>НЕТ</b></font> смысла,
+            но зато <font size="4" color="#0000ff"><u>ОЧЕНЬ МНОГО ВСЕГО</u></font>: таблицы внутри таблиц,
+            кривые рамки, счетчик, гостевая книга, чатик, сломанные фотки,
+            <span style="background:#000;color:#ff0;">необъяснимый JavaScript</span> и даже
+            <i style="color:#880088;"><b>помощник Скрепыш</b></i> в углу экрана!
+          </p>
+
+          <!-- Ещё одна бессмысленная вложенная таблица -->
+          <table width="100%" border="3" cellpadding="4" cellspacing="3" bgcolor="#ffffff" style="color:#000;">
+            <tr>
+              <td bgcolor="#ffee00">
+                <table width="100%" border="2" bgcolor="#00ffff">
+                  <tr>
+                    <td align="center"><b style="color:#f00;">ФАКТ №1:</b> я забыл закрыть тег &lt;b&gt; вот тут → <b>ой</td>
+                  </tr>
+                </table>
+              </td>
+              <td bgcolor="#ff99ff">
+                <table width="100%" border="2" bgcolor="#99ff99">
+                  <tr>
+                    <td align="center"><font color="#000080"><b>ФАКТ №2:</b></font> валидатор W3C заплакал</td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+          </table>
+          </b> <!-- закрыли случайно не там -->
+        </div>
+
+        <br><br>
+
+        <!-- Секция: SVG-Шедевр + Топ-10 причин -->
+        <table width="100%" border="5" bordercolor="#ffff00" cellpadding="6" bgcolor="#003366">
+          <tr>
+            <td width="52%" style="color:#ffff00;">
+              <h2 style="margin:0 0 6px 0;font-family:Impact;color:#00ff00;letter-spacing:2px;">
+                🏆 ТОП-10 ПРИЧИН ПОЧЕМУ ЭТОТ САЙТ ЛУЧШИЙ:
+              </h2>
+              <!-- Хаотичная нумерация -->
+              <ol style="font-size:13px;margin:0;padding-left:22px;color:#fff;">
+                <li value="1">Цвета видно даже <u>из космоса</u></li>
+                <li value="2">Работает без интернета (если уже скачал)</li>
+                <li value="7">Пункт 7 идёт после 2, потому что <i>я так решил</i></li>
+                <li value="4">Зачем вообще CSS grid если есть <tt>&lt;table&gt;</tt></li>
+                <li value="4">Два четвёртых пункта для надёжности</li>
+                <li value="42">Ответ на главный вопрос жизни и вёрстки</li>
+                <li value="99">Есть кот (см. справа ⟶)</li>
+                <li value="100">Не просит подписаться на уведомления</li>
+                <li value="0">Бренд-бук: "да сделай поярче"</li>
+                <li value="101"><u>Бонус:</u> &lt;marquee&gt; ещё жив!</li>
+              </ol>
+            </td>
+            <td width="48%" align="center" bgcolor="#ffffff" style="border:6px inset #ff00ff;">
+              <b style="color:#ff0000;font-size:12px;">ЭКСКЛЮЗИВНЫЙ РИСУНОК В PAINT (SVG):</b><br>
+              <!-- Нарочно кривой "шедевр" на SVG -->
+              <svg width="240" height="175" viewBox="0 0 240 175" style="border:3px solid #000;background:#87ceeb;">
+                <!-- Кривая трава -->
+                <polygon points="0,120 240,132 240,175 0,175" fill="#00dd00" />
+                <!-- Солнце в очках -->
+                <circle cx="42" cy="36" r="24" fill="#ffff00" stroke="#ff6600" stroke-width="3" />
+                <line x1="12" y1="36" x2="2" y2="30" stroke="#ff9900" stroke-width="4" />
+                <line x1="42" y1="6" x2="46" y2="0" stroke="#ff9900" stroke-width="4" />
+                <line x1="69" y1="22" x2="82" y2="12" stroke="#ff9900" stroke-width="4" />
+                <rect x="24" y="29" width="15" height="9" fill="#000" />
+                <rect x="43" y="29" width="15" height="9" fill="#000" />
+                <line x1="39" y1="33" x2="43" y2="33" stroke="#000" stroke-width="2" />
+                <path d="M 30 46 Q 42 56 54 44" stroke="#f00" stroke-width="3" fill="none" />
+                <!-- Кривой домик -->
+                <polygon points="105,82 178,76 184,142 98,148" fill="#ffcc99" stroke="#663300" stroke-width="3" />
+                <polygon points="94,85 140,36 190,79" fill="#ff0033" stroke="#000" stroke-width="3" />
+                <rect x="122" y="102" width="24" height="42" fill="#8b4513" stroke="#000" stroke-width="2" />
+                <rect x="154" y="94" width="18" height="18" fill="#00ffff" stroke="#000" stroke-width="2" />
+                <text x="115" y="70" font-family="Comic Sans MS" font-size="10" fill="#ff0">ДОМ ВАСИ</text>
+                <!-- Кот с 5 лапами -->
+                <ellipse cx="52" cy="140" rx="22" ry="12" fill="#ff6600" stroke="#000" stroke-width="2" />
+                <circle cx="72" cy="126" r="10" fill="#ff6600" stroke="#000" stroke-width="2" />
+                <polygon points="65,118 68,108 73,117" fill="#ff6600" stroke="#000" />
+                <polygon points="75,117 80,108 82,119" fill="#ff6600" stroke="#000" />
+                <circle cx="70" cy="124" r="1.5" fill="#000" />
+                <circle cx="76" cy="124" r="1.5" fill="#000" />
+                <line x1="36" y1="150" x2="34" y2="164" stroke="#000" stroke-width="3" />
+                <line x1="44" y1="151" x2="43" y2="165" stroke="#000" stroke-width="3" />
+                <line x1="52" y1="152" x2="54" y2="165" stroke="#000" stroke-width="3" />
+                <line x1="60" y1="151" x2="62" y2="166" stroke="#000" stroke-width="3" />
+                <line x1="68" y1="149" x2="72" y2="162" stroke="#000" stroke-width="3" />
+                <path d="M 30 138 Q 14 115 26 112" stroke="#ff6600" stroke-width="4" fill="none" />
+                <text x="16" y="106" font-family="Comic Sans MS" font-size="11" fill="#000">мяу?</text>
+                <!-- Чайка-галочка -->
+                <path d="M 185 28 Q 194 20 202 28 Q 210 18 220 28" stroke="#000" stroke-width="2" fill="none" />
+                <path d="M 195 45 Q 202 39 208 45 Q 215 39 222 45" stroke="#000" stroke-width="2" fill="none" />
+              </svg>
+              <br><font color="#000" size="1"><i>«Солнце, дом и 5-лапый кот Барсик», 2004 г.</i></font>
+            </td>
+          </tr>
+        </table>
+
+        <br><br>
+
+        <!-- Секция: ПРАЙС-ЛИСТ -->
+        <div id="price" class="bbb" style="padding:8px;">
+          <h2 style="margin:0 0 6px 0;color:#000080;text-align:center;font-family:'Papyrus';font-size:24px;">
+            💰💰💰 ПРАЙС-ЛИСТ МОИХ ЭЛИТНЫХ УСЛУГ 💰💰💰
+          </h2>
+          <table width="100%" border="6" cellpadding="5" cellspacing="4" bgcolor="#ffffff" style="border-style:outset;color:#000;font-size:13px;">
+            <tr bgcolor="#ff0000" style="color:#ffff00;">
+              <th>УСЛУГА</th>
+              <th>КАЧЕСТВО</th>
+              <th>СРОК</th>
+              <th>ЦЕНА (договорная)</th>
+            </tr>
+            <tr bgcolor="#ffff00">
+              <td><b>Сделать сайт как этот</b></td>
+              <td><i>Шедевральное</i></td>
+              <td>15 минут + обед</td>
+              <td><b>2 шаурмы (острые)</b></td>
+            </tr>
+            <tr bgcolor="#00ffff">
+              <td>Починить Windows другу</td>
+              <td rowspan="2" align="center" bgcolor="#ff99ff" valign="middle"><b><span class="shatay">НОРМАЛЬНО ВРОДЕ</span></b></td>
+              <td>от часа до весны</td>
+              <td>чай + печеньки</td>
+            </tr>
+            <tr bgcolor="#99ff99">
+              <td>Нажать «Обновить» 10 раз</td>
+              <td>пока не заработает</td>
+              <td>уважение на районе</td>
+            </tr>
+            <tr bgcolor="#ffcc99">
+              <td>Объяснить, зачем нужен &lt;div&gt;</td>
+              <td>философское</td>
+              <td>никогда</td>
+              <td><strike>1 000 000 ₽</strike> <b style="color:#f00;">БЕСПЛАТНО</b></td>
+            </tr>
+            <tr bgcolor="#cc99ff">
+              <td colspan="3" align="right"><b>УДАЛИТЬ &lt;marquee&gt; С ЭТОГО САЙТА:</b></td>
+              <td bgcolor="#000" style="color:#ff0000;"><b>НЕ ПРОДАЁТСЯ!!</b></td>
+            </tr>
+          </table>
+        </div>
+
+        <br><br>
+
+        <!-- Секция: ГАЛЕРЕЯ "СЛОМАННЫЕ ФОТКИ" -->
+        <div id="gallery" style="background:#000066;border:6px ridge #00ffff;padding:8px;">
+          <h2 style="margin:0 0 8px 0;color:#ffff00;text-align:center;">
+            🖼️ ФОТОАЛЬБОМ «КАК Я ПРОВЁЛ ЛЕТО 2004» (нажмите для увеличения — не увеличится)
+          </h2>
+          <table width="100%" cellspacing="6" cellpadding="4" border="0">
+            <tr>
+              <td width="33%" class="brokenPhoto" onclick="document.getElementById('logMsg').innerHTML='❌ Ошибка 404: фото на дискете A:\\ у бабушки.'">
+                <div style="border:1px solid #888;height:78px;display:flex;align-items:center;justify-content:center;background:#eee;flex-direction:column;">
+                  <span style="font-size:24px;color:#f00;font-weight:bold;">☒</span>
+                  <span style="font-size:9px;color:#555;">C:\Мои документы\море_финал.bmp</span>
+                </div>
+                <b>Я на море (честно)</b><br><small>размер: 14 МБ</small>
+              </td>
+              <td width="33%" class="brokenPhoto" onclick="document.getElementById('logMsg').innerHTML='💾 Вставьте диск №2 из 14 для просмотра фотки.'">
+                <div style="border:1px solid #888;height:78px;display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(45deg,#ddd,#ddd 6px,#fff 6px,#fff 12px);flex-direction:column;">
+                  <span style="font-size:24px;">🐕</span>
+                  <span style="font-size:9px;color:#333;">IMG_2004_ШАРИК_003.JPG</span>
+                </div>
+                <b>Шарик и сосиска</b><br><small>смазано чуть-чуть</small>
+              </td>
+              <td width="33%" class="brokenPhoto" onclick="document.getElementById('logMsg').innerHTML='😎 Слишком крутая фотка, монитор не выдержит.'">
+                <div style="border:1px solid #888;height:78px;display:flex;align-items:center;justify-content:center;background:#000;color:#0f0;font-family:'Courier New';font-size:11px;">
+                  [ЗАГРУЗКА 3%...<br>осталось 4 часа]
+                </div>
+                <b>Модемный шедевр</b><br><small>скорость 56k</small>
+              </td>
+            </tr>
+          </table>
+        </div>
+
+        <br><br>
+
+        <!-- Секция: ИНТЕРАКТИВНЫЕ СУПЕР-ГАДЖЕТЫ -->
+        <div id="tools" style="background:repeating-linear-gradient(135deg,#004400,#004400 15px,#002200 15px,#002200 30px);border:7px groove #ff00ff;padding:10px;color:#ffff00;">
+          <h2 style="margin:0 0 8px 0;color:#00ffff;text-align:center;font-family:Impact;">
+            🧪 ЛАБОРАТОРИЯ БЕСПОЛЕЗНЫХ, НО РАБОЧИХ ГАДЖЕТОВ 🧪
+          </h2>
+
+          <table width="100%" cellpadding="6" cellspacing="5" border="4" bgcolor="#222200">
+            <tr>
+              <!-- Конвертер в ЛЕсЕнКу -->
+              <td width="50%" bgcolor="#330033" style="color:#fff;">
+                <b style="color:#ff00ff;">1. Конвертер в «лЕсЕнКу 2007»:</b><br>
+                <input type="text" id="lesenkaIn" value="привет как дела сайт огонь" style="width:92%;margin:4px 0;"><br>
+                <div class="btn3d" style="font-size:11px;" onclick="makeLesenka()">ПрЕвРаТиТь</div>
+                <div id="lesenkaOut" style="margin-top:5px;background:#000;color:#00ffff;padding:4px;border:2px dotted #ff0;font-size:14px;min-height:24px;">
+                  ПрИвЕт КаК дЕлА сАйТ оГоНь
+                </div>
+              </td>
+              <!-- Генератор отмазок -->
+              <td width="50%" bgcolor="#003333" style="color:#fff;">
+                <b style="color:#00ff00;">2. Генератор отмазок для верстальщика:</b><br>
+                <div class="btn3d" style="font-size:11px;margin-top:6px;" onclick="genExcuse()">ПРИДУМАТЬ ОТМАЗКУ</div>
+                <div id="excuseOut" style="margin-top:6px;background:#ffffcc;color:#990000;padding:6px;border:3px double #f00;font-size:13px;min-height:40px;">
+                  «На моём компьютере всё работало!»
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <!-- Калькулятор судьбы -->
+              <td colspan="2" bgcolor="#000044" style="color:#ffff00;">
+                <b style="color:#ffcc00;">3. СЛОМАЙТЕ СЕБЕ МОЗГ — КАЛЬКУЛЯТОР «2 + 2 = ?» (гарантия точности 40%):</b><br><br>
+                Число 1: <input type="number" id="calcA" value="2" style="width:65px;">
+                <select id="calcOp">
+                  <option value="+">+ (плюс)</option>
+                  <option value="-">- (минус)</option>
+                  <option value="*">× (умножить)</option>
+                  <option value="???">??? (случайность)</option>
+                </select>
+                Число 2: <input type="number" id="calcB" value="2" style="width:65px;">
+                <div class="btn3d" style="font-size:12px;" onclick="badCalc()">ВЫЧИСЛИТЬ!</div>
+                <span id="calcOut" style="margin-left:10px;font-size:18px;color:#00ff00;font-family:'Courier New';background:#000;padding:2px 8px;border:2px solid #f00;">= 5 (примерно)</span>
+              </td>
+            </tr>
+          </table>
+        </div>
+
+        <br><br>
+
+        <!-- Секция: МИНИ-ИГРА "ПОЙМАЙ КНОПКУ" -->
+        <div id="game" style="background:#ffff00;color:#000;border:7px ridge #ff0000;padding:8px;">
+          <h2 style="margin:0;color:#ff0000;text-align:center;">
+            🎮 МИНИ-ИГРА: ПОЙМАЙ КНОПКУ «ВЫКЛЮЧИТЬ САЙТ»
+          </h2>
+          <p style="text-align:center;margin:4px 0;text-shadow:none;font-size:12px;">
+            Попыток промаха: <b id="missCount">0</b> | Поймано: <b id="hitCount">0</b>
+          </p>
+          <div id="arena" style="position:relative;height:145px;background:repeating-radial-gradient(circle,#ccffff,#ccffff 10px,#ffccff 10px,#ffccff 20px);border:5px inset #0000ff;overflow:hidden;">
+            <div id="runawayBtn" onmouseover="runAway()" onclick="caughtBtn()" style="position:absolute;left:20px;top:50px;background:#ff0000;color:#ffff00;border:4px outset #fff;padding:6px 12px;font-family:Impact;cursor:pointer;font-size:14px;">
+              ЗАКРЫТЬ ЭТОТ УЖАС
+            </div>
+          </div>
+        </div>
+
+        <br><br>
+
+        <!-- Секция: ОГРОМНАЯ ФОРМА ГОСТЕВОЙ КНИГИ / АНКЕТЫ -->
+        <div id="guestbook" style="background:#ffccff;color:#000;border:7px double #0000ff;padding:10px;">
+          <h2 style="margin:0 0 6px 0;color:#000080;text-align:center;font-family:'Times New Roman';">
+            📖 ГОСТЕВАЯ КНИГА И АНКЕТА ПРИЁМА В ДРУЗЬЯ
+          </h2>
+          <form onsubmit="return submitGuestbook()">
+            <table width="100%" border="3" cellpadding="4" cellspacing="2" bgcolor="#ffffdd" style="font-size:12px;">
+              <tr>
+                <td><label for="несуществующий_id">Ваше крутое имя / ник:</label></td>
+                <td><input type="text" id="gbName" placeholder="СуперХакер2005" required></td>
+              </tr>
+              <tr>
+                <td>Секретный пароль от дневника:</td>
+                <td><input type="password" value="123456"> <small>(нам не нужен но красиво)</small></td>
+              </tr>
+              <tr>
+                <td>Любимый ужасный цвет:</td>
+                <td><input type="color" id="gbColor" value="#ff00ff"> и дата рождения: <input type="date"></td>
+              </tr>
+              <tr>
+                <td>Уровень восторга от сайта:</td>
+                <td><input type="range" id="gbRating" min="1" max="100" value="99"> <meter min="0" max="100" value="99"></meter></td>
+              </tr>
+              <tr>
+                <td>Месяц, неделя и время:</td>
+                <td><input type="month"> <input type="week"> <input type="time"></td>
+              </tr>
+              <tr>
+                <td>Любимый браузер:</td>
+                <td>
+                  <select id="gbBrowser">
+                    <optgroup label="Элита">
+                      <option>Internet Explorer 5.5</option>
+                      <option>Netscape Navigator</option>
+                    </optgroup>
+                    <optgroup label="Непонятные новые">
+                      <option>Хром (ест ОЗУ)</option>
+                      <option>Яндекс с Алисой</option>
+                      <option>Калькулятор Casio</option>
+                    </optgroup>
+                  </select>
+                </td>
+              </tr>
+              <tr>
+                <td>Выберите город (список):</td>
+                <td>
+                  <input list="cities" placeholder="Урюпинск">
+                  <datalist id="cities">
+                    <option value="Мухосранск">
+                    <option value="Бобруйск">
+                    <option value="Интернет">
+                    <option value="Под кроватью">
+                  </datalist>
+                </td>
+              </tr>
+              <tr>
+                <td>Прикрепите фотку кактуса:</td>
+                <td><input type="file"></td>
+              </tr>
+              <tr>
+                <td>Согласны ли вы со всем?</td>
+                <td>
+                  <input type="checkbox" checked> Да &nbsp;
+                  <input type="checkbox" checked> Определённо да &nbsp;
+                  <input type="checkbox"> Я вообще мимо проходил
+                </td>
+              </tr>
+              <tr>
+                <td>Ваше сообщение в историю:</td>
+                <td><textarea id="gbMsg" rows="3" style="width:95%;" placeholder="Аффтар, жжот!! Пеши исчо!!"></textarea></td>
+              </tr>
+              <tr>
+                <td colspan="2" align="center">
+                  <input type="submit" value=">>> ОТПРАВИТЬ В ГОСТЕВУЮ <<<" class="btn3d" style="font-size:14px;">
+                  <input type="reset" value="Стереть всё зря" style="margin-left:8px;padding:4px;">
+                </td>
+              </tr>
+            </table>
+          </form>
+
+          <br>
+          <b>Загрузка смысла сайта:</b>
+          <progress value="13" max="100" style="width:200px;"></progress> <small>13% (идёт с 2003 года)</small>
+
+          <!-- Вложенные details -->
+          <details style="margin-top:8px;background:#fff;border:2px solid #000;padding:4px;">
+            <summary><b>Не открывай! (Секретный спойлер №1)</b></summary>
+            <details style="margin:6px;background:#ffe;border:2px dashed #f00;padding:4px;">
+              <summary>Я же просил... (Спойлер №2)</summary>
+              <details style="margin:6px;background:#eff;border:2px dotted #00f;padding:4px;">
+                <summary>Ладно, последний (Спойлер №3)</summary>
+                <p style="margin:4px;color:#000;text-shadow:none;">🍪 Вот тебе воображаемая печенька за упорство!</p>
+              </details>
+            </details>
+          </details>
+
+          <br>
+          <b style="color:#ff0000;">ПОСЛЕДНИЕ ЗАПИСИ В ГОСТЕВОЙ:</b>
+          <div id="gbList" style="background:#fff;border:4px inset #999;padding:6px;margin-top:4px;text-align:left;max-height:160px;overflow-y:scroll;">
+            <div style="border-bottom:2px dashed #f0f;padding:4px;">
+              <b style="color:#0000ff;">Димон_92</b> [IE 6.0]: Сайт отпад!! Глаза чуть не вытекли, ставлю 5++!
+            </div>
+            <div style="border-bottom:2px dashed #0ff;padding:4px;">
+              <b style="color:#ff0000;">Аноним</b> [Кассетник]: А где скачать обои с волком???
+            </div>
+          </div>
+        </div>
+
+        <br><br>
+
+        <!-- Секция: РЕЦЕПТЫ И ВЛОЖЕННЫЕ СПИСКИ -->
+        <table width="100%" border="5" bgcolor="#004444" bordercolor="#ffcc00" cellpadding="6">
+          <tr>
+            <td width="50%" style="color:#fff;">
+              <b style="color:#ffff00;">🍝 РЕЦЕПТ «БУТЕРБРОД СТУДЕНТА»:</b>
+              <dl style="font-size:12px;">
+                <dt><b style="color:#0ff;">Хлеб</b></dt>
+                <dd>взять вчерашний (или позавчерашний)</dd>
+                <dt><b style="color:#0ff;">Колбаса</b></dt>
+                <dd>если есть — положить; если нет — вообразить</dd>
+                <dt><b style="color:#0ff;">Микроволновка</b></dt>
+                <dd>греть, пока тарелка не станет горячее солнца, а еда останется льдом</dd>
+              </dl>
+            </td>
+            <td width="50%" style="color:#fff;font-size:12px;">
+              <b style="color:#ff00ff;">📌 ПЛАН НА ВЫХОДНЫЕ (безумные списки):</b>
+              <ul>
+                <li>Поспать</li>
+                <li><ol>
+                  <li>Проснуться</li>
+                  <li><ul>
+                    <li>Посмотреть в стену</li>
+                    <li><menu style="margin:0;padding-left:16px;">
+                      <li>Передумать вставать</li>
+                    </menu></li>
+                  </ul></li>
+                </ol></li>
+                <li>Лечь спать обратно</li>
+              </ul>
+            </td>
+          </tr>
+        </table>
+
+        <br><br>
+
+        <!-- Секция: ASCII-АРТ -->
+        <div style="background:#000;color:#00ff00;border:5px outset #00ff00;padding:8px;text-align:left;">
+          <b style="color:#ffff00;">🐱 РЕДКИЙ ASCII-КОТ (не ломайте пробелы!):</b>
+          <pre style="font-family:'Courier New',monospace;font-size:13px;line-height:1.15;margin:4px 0;color:#00ff00;">
+    /\_/\        ______________________________
+   ( o.o )  &lt;   |  ЭТОТ САЙТ ОДОБРЕН МНОЮ!    |
+    > ^ <       |  (теперь иди пить воду)     |
+   /|   |\       ------------------------------
+  (_|   |_)        *   *   *   MEOW   *   *   *
+          </pre>
+        </div>
+
+      </tD>
+
+      <!-- ================= ПРАВАЯ КОЛОНКА ================= -->
+      <tD width="225" bgcolor="#003333" style="border:6px groove #ff6600;">
+
+        <!-- ЧАТИК -->
+        <div id="chat" style="background:#ccffff;color:#000;border:4px outset #0000ff;padding:5px;">
+          <div style="background:#000080;color:#fff;padding:2px 4px;font-weight:bold;font-size:12px;">
+            💬 ЧАТИК «БОЛТАЛКА 24/7»
+          </div>
+          <div id="chatLog" style="background:#fff;border:3px inset #999;height:150px;overflow-y:scroll;padding:4px;font-size:11px;font-family:'Arial';text-align:left;">
+            <div><b style="color:#f00;">БотВася:</b> всем приветы! кто из какого города?</div>
+            <div><b style="color:#008000;">Кот2000:</b> я с дивана</div>
+            <div><b style="color:#800080;">НагИбАтОр:</b> продам гараж недорого</div>
+          </div>
+          <input type="text" id="chatInput" placeholder="пиши сюда..." style="width:94%;margin:4px 0;" onkeydown="if(event.key==='Enter') sendChat();">
+          <div class="btn3d" style="font-size:10px;padding:2px 8px;" onclick="sendChat()">ОТПРАВИТЬ</div>
+        </div>
+
+        <br>
+
+        <!-- Кнопки 88x31 ("ДРУЗЬЯШКИ") -->
+        <div style="background:#111;border:4px dashed #ff00ff;padding:6px;text-align:center;">
+          <b style="color:#00ffff;font-size:12px;">🔗 МОИ БАННЕРЫ 88×31:</b><br><br>
+          <span class="badge88" style="background:#000080;color:#ffff00;">MADE WITH<br>NOTEPAD.EXE</span>
+          <span class="badge88" style="background:#ff0000;color:#fff;">BEST VIEWED<br>AT 800×600</span>
+          <span class="badge88" style="background:#00ff00;color:#000;">100% БЕЗ<br>ВИРУСОВ*</span>
+          <span class="badge88" style="background:#ff00ff;color:#ffff00;">NO GRID<br>NO FLEX</span>
+          <span class="badge88" style="background:#ffff00;color:#f00;">&lt;MARQUEE&gt;<br>FOREVER</span>
+          <span class="badge88" style="background:#00ffff;color:#000080;">ВАСЯН<br>КОРПОРЕЙШН</span>
+          <span class="badge88" style="background:#444;color:#0f0;">TABLE<br>POWER 100%</span>
+          <span class="badge88" style="background:#ff6600;color:#000;">ГЛАЗА<br>ВЫТЕКУТ</span>
+          <br><small style="color:#999;">*честное слово</small>
+        </div>
+
+        <br>
+
+        <!-- Награды сайта -->
+        <div class="aaa" style="padding:6px;text-align:center;">
+          <b style="font-size:12px;">🏅 НАГРАДЫ САЙТА:</b><br>
+          <font size="5">🥇🥈🥉</font><br>
+          <span style="font-size:11px;color:#000;">
+            • «Худший контраст 2004»<br>
+            • «Король &lt;br&gt;&lt;br&gt;&lt;br&gt;»<br>
+            • «Золотой Comic Sans»<br>
+            • «Выбор мамы Васяна»
+          </span>
+        </div>
+
+        <br>
+
+        <!-- Мини-пианино / звуки -->
+        <div style="background:#330066;border:4px ridge #00ff00;padding:6px;text-align:center;color:#fff;">
+          <b style="color:#ffcc00;font-size:12px;">🎹 РИНГТОНЫ НА МОБИЛУ:</b><br><br>
+          <div class="btn3d" style="font-size:10px;" onclick="beep(262)">ДО</div>
+          <div class="btn3d" style="font-size:10px;" onclick="beep(330)">МИ</div>
+          <div class="btn3d" style="font-size:10px;" onclick="beep(392)">СОЛЬ</div>
+          <div class="btn3d" style="font-size:10px;" onclick="beep(523)">ДО!</div>
+          <br>
+          <div class="btn3d" style="font-size:10px;background:linear-gradient(#ff0000,#880000);" onclick="playRingtone()">▶ МЕЛОДИЯ НОКИА (почти)</div>
+        </div>
+
+        <br>
+
+        <!-- Статистика и бред -->
+        <div style="background:#ffeedd;color:#000;border:4px dotted #ff0000;padding:6px;font-size:11px;text-align:left;">
+          <b style="color:#ff0000;">📈 ТЕХНИЧЕСКИЕ ХАРАКТЕРИСТИКИ:</b><br>
+          • Тегов &lt;div&gt;: <b>слишком много</b><br>
+          • Повторяющихся ID: <b>есть</b><br>
+          • Семантики: <b>0.00%</b><br>
+          • Доступности: <b>извините</b><br>
+          • !important: <b>где надо и нет</b><br>
+          • Размер шрифта: <b>на глаз</b><br>
+          • Статус CSS: <b>кричит о помощи</b><br>
+          • Валидация HTML: <b>ушла в лес</b>
+        </div>
+
+        <br>
+
+        <!-- Вращающийся алмаз (просто потому что можно) -->
+        <div style="background:#000;border:3px solid #0ff;padding:12px;text-align:center;">
+          <span class="raduga shatay" style="font-size:40px;display:inline-block;">💎</span><br>
+          <small style="color:#ff0;">МАГИЧЕСКИЙ КРИСТАЛЛ<br>УДАЧИ И БАГОВ</small>
+        </div>
+
+      </tD>
+    </tR>
+  </TaBlE>
+
+  <Br><Br>
+
+  <!-- ПОДВАЛ -->
+  <table width="99%" border="5" bgcolor="#000000" bordercolor="#ff00ff" cellpadding="8" style="margin-bottom:46px;">
+    <tr><td align="center" style="color:#ffff00;font-size:13px;">
+      <font face="Courier New">
+        <b>© 1998—2099 ВАСЯН КОРПОРЕЙШН &amp; КОТ БАРСИК.</b> Все права защищены (но это не точно).<br>
+        При копировании страницы просим поставить свечку за валидатор W3C.<br>
+        <span style="color:#00ff00;">Электронная почта:</span> <u>vasyan_krutoy_99 [собака] пиши-на-деревню [точка] ру</u><br>
+        <span class="miGalka" style="color:#ff00ff;">★ СПАСИБО ЧТО ДОЛИСТАЛИ ДО КОНЦА! ВЫ ГЕРОЙ! ★</span>
+      </font>
+    </td></tr>
+  </table>
+
+</CeNtEr>
+
+<!-- ПОМОЩНИК СКРЕПЫШ -->
+<div id="skrepysh">
+  <table width="100%" border="0" cellpadding="0" cellspacing="0">
+    <tr>
+      <td width="42" valign="top">
+        <svg width="38" height="60" viewBox="0 0 38 60">
+          <path d="M 12 46 L 12 14 C 12 6 26 6 26 14 L 26 44 C 26 52 14 52 14 44 L 14 20 C 14 15 22 15 22 20 L 22 40" stroke="#777" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+          <ellipse cx="14" cy="18" rx="4" ry="5" fill="#fff" stroke="#000"/>
+          <ellipse cx="24" cy="18" rx="4" ry="5" fill="#fff" stroke="#000"/>
+          <circle cx="15" cy="19" r="2" fill="#000"/>
+          <circle cx="25" cy="19" r="2" fill="#000"/>
+        </svg>
+      </td>
+      <td valign="top" style="color:#000;font-size:11px;">
+        <b style="color:#ff0000;">СКРЕПЫШ:</b><br>
+        <span id="clipText">Похоже, вы открыли ужасный сайт! Вам помочь сделать его ещё хуже?</span><br>
+        <div onclick="nextClipTip()" style="margin-top:4px;display:inline-block;background:#ccc;border:2px outset #fff;padding:1px 5px;cursor:pointer;font-size:10px;color:#000;">Совет ещё</div>
+        <div onclick="document.getElementById('skrepysh').style.display='none'" style="margin-top:4px;display:inline-block;background:#ccc;border:2px outset #fff;padding:1px 5px;cursor:pointer;font-size:10px;color:#000;">Уйди</div>
+      </td>
+    </tr>
+  </table>
+</div>
+
+<!-- ВЕЧНО БЕГУЩИЙ ПОДВАЛ -->
+<div id="bottomTicker">
+  <marquee scrollamount="5">
+    !!! ВНИМАНИЕ !!! Вы находитесь на самом ужасно свёрстанном сайте года &nbsp;★&nbsp; Не забудьте погладить кота &nbsp;★&nbsp; Сделано с любовью, болью и &lt;table&gt; &nbsp;★&nbsp; Нажмите «СДЕЛАТЬ ЕЩЁ ХУЖЕ» если вам мало &nbsp;★&nbsp; Подпишитесь на нашу газету в почтовом ящике во дворе &nbsp;★&nbsp;
+  </marquee>
+</div>
+
+<!-- НЕНАВИСТНЫЙ ГЛОБАЛЬНЫЙ JS С var И СМЕШНЫМИ ИМЕНАМИ -->
+<ScRiPt>
+  var a = 4209;
+  var miss_final_v2 = 0;
+  var hit_REAL = 0;
+  var tipIdx = 0;
+  var audioCtx = null;
+
+  var excuses = [
+    "«На моём компьютере всё работало!»",
+    "«Это не баг, это авторское видение!»",
+    "«Кэш почисти (три раза)».",
+    "«У вас просто монитор слишком новый».",
+    "«Эта кнопка декоративная, так и задумано».",
+    "«Это дизайнер так в Фигме нарисовал (я сам дизайнер)».",
+    "«Не трогай — оно держится на честном слове и <br>»."
+  ];
+
+  var clipTips = [
+    "Совет: чтобы поровнять текст, добавьте 47 пробелов &nbsp;!",
+    "Я заметил, что вы ещё не нажали кнопку «ПОЛИФОНИЯ».",
+    "Знаете ли вы? Вращение сайта на 1 градус улучшает настроение.",
+    "Попробуйте поймать красную кнопку в мини-игре (спойлер: трудно).",
+    "Если нажать F12, программисты плачут тихими слезами."
+  ];
+
+  var chatBots = [
+    ["БотВася", "аффтар жжот! +1", "#f00"],
+    ["Кот2000", "мяу (согласен полностью)", "#008000"],
+    ["Хакер_777", "скинь ссылку на обои плиз", "#0000ff"],
+    ["НагИбАтОр", "а гараж всё-таки продаётся", "#800080"],
+    ["МудрыйДед", "в наше время сайты были на перфокартах!", "#884400"]
+  ];
+
+  // Бегущий title (не слишком быстро, чтобы не бесить сильно)
+  var tText = "★ ДОБРО ПОЖАЛОВАТЬ НА ХОМПАГУ ВАСЯНА v2.FINAL_FIX_2 ★     ";
+  setInterval(function() {
+    tText = tText.substring(1) + tText.charAt(0);
+    document.title = tText;
+  }, 450);
+
+  // Часы
+  function updateClock() {
+    var d = new Date();
+    var el = document.getElementById("uglyClock");
+    if (el) {
+      el.innerHTML = d.toLocaleTimeString("ru-RU");
+    }
+  }
+  updateClock();
+  setInterval(updateClock, 1000);
+
+  function jumpTo(id) {
+    var el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth" });
+      document.getElementById("logMsg").innerHTML = "🚀 Телепортировал вас к разделу: #" + id;
+    }
+  }
+
+  function bumpCounter() {
+    a = a + Math.floor(Math.random() * 7) + 1;
+    var s = String(a);
+    while (s.length < 6) s = "0" + s;
+    document.getElementById("hitCounter").innerHTML = s;
+    document.getElementById("logMsg").innerHTML = "📈 Счётчик честно накручен до " + a + "!";
+  }
+
+  function toggleHacker() {
+    document.body.classList.toggle("hacker");
+    document.getElementById("logMsg").innerHTML = "🕶️ Режим ХАКЕР переключён. Теперь ты в матрице.";
+  }
+
+  function toggleWorse() {
+    document.body.classList.toggle("worse");
+    document.getElementById("logMsg").innerHTML = "🔥 Простите нас. Включён турбо-ужас.";
+  }
+
+  function votePoll() {
+    var res = document.getElementById("pollResult");
+    var bonus = Math.floor(Math.random() * 50) + 146;
+    res.innerHTML =
+      "<b>Спасибо! Ваш голос учтён (нет)!</b><br>" +
+      "marquee: <b>" + bonus + "%</b><div style='height:8px;width:98%;background:#f00;'></div>" +
+      "table: <b>99%</b><div style='height:8px;width:78%;background:#00f;'></div>" +
+      "остальное: <b>3.14%</b><div style='height:8px;width:15%;background:#0a0;'></div>";
+  }
+
+  function makeLesenka() {
+    var txt = document.getElementById("lesenkaIn").value || "привет";
+    var out = "";
+    for (var i = 0; i < txt.length; i++) {
+      out += (i % 2 === 0) ? txt.charAt(i).toUpperCase() : txt.charAt(i).toLowerCase();
+    }
+    document.getElementById("lesenkaOut").innerText = out;
+  }
+
+  function genExcuse() {
+    var pick = excuses[Math.floor(Math.random() * excuses.length)];
+    document.getElementById("excuseOut").innerHTML = pick;
+  }
+
+  function badCalc() {
+    var x = Number(document.getElementById("calcA").value);
+    var y = Number(document.getElementById("calcB").value);
+    var op = document.getElementById("calcOp").value;
+    var r = x + y;
+    if (op === "-") r = x - y;
+    if (op === "*") r = x * y;
+    if (op === "???") r = "рыба";
+    else {
+      // Нарочно ошибаемся в 60% случаев
+      if (Math.random() > 0.4) r = r + (Math.random() > 0.5 ? 1 : -1);
+    }
+    document.getElementById("calcOut").innerHTML = "= " + r + " (примерно)";
+  }
+
+  function runAway() {
+    var arena = document.getElementById("arena");
+    var btn = document.getElementById("runawayBtn");
+    var maxX = arena.clientWidth - btn.offsetWidth - 12;
+    var maxY = arena.clientHeight - btn.offsetHeight - 12;
+    if (maxX < 10) maxX = 10;
+    if (maxY < 10) maxY = 10;
+    btn.style.left = Math.floor(Math.random() * maxX) + "px";
+    btn.style.top = Math.floor(Math.random() * maxY) + "px";
+    miss_final_v2++;
+    document.getElementById("missCount").innerHTML = miss_final_v2;
+  }
+
+  function caughtBtn() {
+    hit_REAL++;
+    document.getElementById("hitCount").innerHTML = hit_REAL;
+    document.getElementById("logMsg").innerHTML = "🏆 ОГО! Вы поймали кнопку! (сайт всё равно не закроется)";
+  }
+
+  function submitGuestbook() {
+    var name = document.getElementById("gbName").value || "Гость";
+    var color = document.getElementById("gbColor").value || "#0000ff";
+    var brw = document.getElementById("gbBrowser").value;
+    var msg = document.getElementById("gbMsg").value || "привет!";
+    var box = document.getElementById("gbList");
+
+    var item = document.createElement("div");
+    item.style.borderBottom = "2px dashed " + color;
+    item.style.padding = "4px";
+
+    var b = document.createElement("b");
+    b.style.color = color;
+    b.innerText = name;
+    item.appendChild(b);
+
+    var rest = document.createTextNode(" [" + brw + "]: " + msg);
+    item.appendChild(rest);
+
+    box.insertBefore(item, box.firstChild);
+    document.getElementById("gbMsg").value = "";
+    document.getElementById("logMsg").innerHTML = "📖 Ваша запись добавлена в великую историю!";
+    return false;
+  }
+
+  function sendChat() {
+    var inp = document.getElementById("chatInput");
+    var txt = inp.value.trim();
+    if (!txt) return;
+    var log = document.getElementById("chatLog");
+
+    var me = document.createElement("div");
+    var bm = document.createElement("b");
+    bm.style.color = "#000080";
+    bm.innerText = "Вы: ";
+    me.appendChild(bm);
+    me.appendChild(document.createTextNode(txt));
+    log.appendChild(me);
+    inp.value = "";
+    log.scrollTop = log.scrollHeight;
+
+    setTimeout(function() {
+      var bot = chatBots[Math.floor(Math.random() * chatBots.length)];
+      var r = document.createElement("div");
+      var bb = document.createElement("b");
+      bb.style.color = bot[2];
+      bb.innerText = bot[0] + ": ";
+      r.appendChild(bb);
+      r.appendChild(document.createTextNode(bot[1]));
+      log.appendChild(r);
+      log.scrollTop = log.scrollHeight;
+    }, 600);
+  }
+
+  function nextClipTip() {
+    tipIdx = (tipIdx + 1) % clipTips.length;
+    document.getElementById("clipText").innerText = clipTips[tipIdx];
+  }
+
+  function beep(freq) {
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      var osc = audioCtx.createOscillator();
+      var gain = audioCtx.createGain();
+      osc.type = "square";
+      osc.frequency.value = freq;
+      gain.gain.value = 0.08;
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.16);
+    } catch (e) {}
+  }
+
+  function playRingtone() {
+    var notes = [659, 587, 370, 415, 554, 494, 294, 330];
+    for (var i = 0; i < notes.length; i++) {
+      (function(idx) {
+        setTimeout(function() { beep(notes[idx]); }, idx * 170);
+      })(i);
+    }
+    document.getElementById("logMsg").innerHTML = "🎵 Пиу-пиу! Полифония 4-голосная активирована!";
+  }
+</ScRiPt>
+
+<!-- Забыли пару закрывающих тегов — с любовью -->
+</bOdY>
+</hTmL>
