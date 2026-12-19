@@ -2,6 +2,7 @@
 <hTmL lAnG="ru-en-klingon">
 <hEaD>
 <mEtA ChArSeT="utf-8">
+<mEtA nAmE="viewport" cOnTeNt="width=device-width, initial-scale=1.0, maximum-scale=2.0">
 <mEtA nAmE="author" cOnTeNt="ВАСЯН И КОТ БАРСИК (2003-2099)">
 <mEtA NaMe="description" CoNtEnT="САМЫЙ ЛУЧШИЙ САЙТ ВО ВСЕЛЕННОЙ НЕ ЗАКРЫВАЙТЕ ПОЖАЛУЙСТА ТУТ ЕСТЬ ВСЁ!!!">
 <mEtA name="keywords" content="сайт, лучший, скачть, обои, приколы, рефераты, бесплатно, смс, регистрация, html, div, table, marquee, comic sans, васян">
@@ -10,6 +11,28 @@
 <!-- TODO: переписать в 2005 году (не переписал) -->
 <!-- НЕ УДАЛЯТЬ ЭТОТ СТИЛЬ ИНАЧЕ КНОПКА "СКАЧАТЬ ОБОИ" УЛЕТИТ В КОСМОС -->
 <StYlE type="text/css">
+  :root {
+    --gx: 0deg;
+    --gy: 0deg;
+    --gz: 0deg;
+    --spin: 0deg;
+    --hue: 0deg;
+    --tx: 0px;
+    --ty: 0px;
+    --shakeX: 0px;
+    --shakeY: 0px;
+    --chaosScale: 1;
+  }
+
+  html, body {
+    max-width: 100%;
+    overflow-x: hidden !important;
+    box-sizing: border-box;
+  }
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
   body {
     margin: 0 !important;
     padding: 4px !important;
@@ -19,7 +42,6 @@
     background-image:
       repeating-linear-gradient(45deg, #2b0057 0px, #2b0057 12px, #003322 12px, #003322 24px),
       repeating-linear-gradient(-45deg, rgba(255, 0, 255, 0.25) 0px, rgba(255, 0, 255, 0.25) 8px, rgba(255, 255, 0, 0.2) 8px, rgba(255, 255, 0, 0.2) 16px);
-    overflow-x: scroll;
     cursor: crosshair;
   }
 
@@ -186,12 +208,256 @@
     font-size: 11px;
     font-family: "Times New Roman", serif;
   }
+
+  /* Контейнер для горизонтального скролла прайса на узких экранах */
+  .tableScroll {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* ===== РЕЖИМ ГИРОСКОПА / АКСЕЛЕРОМЕТРА ===== */
+  #gyroHud {
+    display: none;
+    position: fixed;
+    top: 8px;
+    left: 8px;
+    z-index: 100001;
+    background: rgba(0, 0, 0, 0.9);
+    color: #00ff00;
+    border: 3px ridge #ff00ff;
+    padding: 5px 8px;
+    font-family: "Courier New", monospace;
+    font-size: 11px;
+    line-height: 1.25;
+    box-shadow: 4px 4px 0 #00ffff;
+    max-width: 220px;
+  }
+  body.gyro-active #gyroHud {
+    display: block;
+  }
+
+  body.gyro-active #main {
+    transform-origin: center top;
+    transform:
+      perspective(900px)
+      translate3d(var(--shakeX), var(--shakeY), 0)
+      rotateX(calc(var(--gx) * 0.45))
+      rotateY(calc(var(--gy) * 0.45))
+      rotateZ(calc(var(--gz) * 0.22));
+    transition: transform 0.08s linear;
+  }
+
+  body.gyro-active .aaa {
+    transform: rotate(calc(var(--spin) * 0.8 + var(--gy) * 0.8)) translate3d(calc(var(--tx) * 0.6), calc(var(--ty) * 0.5), 0) scale(var(--chaosScale));
+    filter: hue-rotate(var(--hue));
+  }
+  body.gyro-active .bbb {
+    transform: perspective(600px) rotateX(calc(var(--gx) * -0.9)) rotateY(calc(var(--gy) * 0.9)) rotateZ(calc(var(--gz) * -0.6));
+    filter: hue-rotate(calc(var(--hue) * -1));
+  }
+  body.gyro-active .ccc {
+    transform: rotate(calc(var(--spin) * -1.4)) translate3d(calc(var(--tx) * -0.7), var(--ty), 0);
+  }
+  body.gyro-active .ddd {
+    transform: rotate(calc(var(--spin) * 1.1)) skewX(calc(var(--gy) * 0.35));
+  }
+  body.gyro-active .btn3d {
+    transform: rotate(calc(var(--gz) * 0.6 + var(--gy) * 0.4)) translateY(calc(var(--gx) * 0.15));
+  }
+  body.gyro-active .badge88 {
+    transform: rotate(calc(var(--spin) * 2.2)) scale(calc(0.9 + var(--chaosScale) * 0.12));
+  }
+  body.gyro-active h1,
+  body.gyro-active h2 {
+    transform: perspective(500px) rotateY(calc(var(--gy) * 1.5)) rotateZ(calc(var(--gz) * 0.8));
+  }
+  body.gyro-active svg {
+    transform: rotate(calc(var(--spin) * -1.8 + var(--gz))) scale(var(--chaosScale));
+  }
+  body.gyro-active #skrepysh {
+    transform: rotate(calc(var(--gz) * -2.2 + var(--spin))) translate3d(calc(var(--tx) * -1), calc(var(--ty) * -1), 0);
+  }
+  body.gyro-active .brokenPhoto {
+    transform: perspective(400px) rotateX(calc(var(--gx) * 1.1)) rotateY(calc(var(--gy) * -1.1));
+  }
+
+  /* Вспышка тряски от акселерометра */
+  body.gyro-shake #main {
+    filter: saturate(2.5) hue-rotate(110deg);
+  }
+
+  /* ===== АДАПТИВ ПОД ТЕЛЕФОНЫ ===== */
+  img, svg, canvas, video {
+    max-width: 100%;
+    height: auto;
+  }
+  input, select, textarea {
+    max-width: 100%;
+  }
+
+  @media (max-width: 820px) {
+    body {
+      padding: 2px !important;
+      padding-bottom: 54px !important;
+    }
+
+    table {
+      max-width: 100% !important;
+    }
+
+    /* Раскладываем 3 основные колонки друг под другом */
+    .superTable,
+    .superTable > tbody,
+    .superTable > tbody > tr,
+    .superTable > tbody > tr > td {
+      display: block !important;
+      width: 100% !important;
+      margin: 0 0 10px 0 !important;
+    }
+    .superTable > tbody > tr > td {
+      padding: 6px !important;
+    }
+
+    /* Вложенные 2/3-колоночные таблицы тоже в столбик */
+    table.stackMobile,
+    table.stackMobile > tbody,
+    table.stackMobile > tbody > tr,
+    table.stackMobile > tbody > tr > td {
+      display: block !important;
+      width: 100% !important;
+    }
+    table.stackMobile > tbody > tr > td {
+      margin-bottom: 6px !important;
+    }
+
+    /* Шапка и заголовки */
+    h1 {
+      font-size: 22px !important;
+      word-break: break-word;
+    }
+    h2 {
+      font-size: 18px !important;
+      word-break: break-word;
+    }
+    h6 {
+      font-size: 12px !important;
+    }
+    marquee font[size="7"] {
+      font-size: 22px !important;
+    }
+
+    /* Кнопки удобнее для пальца */
+    .btn3d {
+      font-size: 12px !important;
+      padding: 7px 10px !important;
+      margin: 3px 2px !important;
+      max-width: 100%;
+      word-break: break-word;
+    }
+
+    /* Формы */
+    input[type="text"],
+    input[type="password"],
+    input[type="number"],
+    input[type="date"],
+    input[type="month"],
+    input[type="week"],
+    input[type="time"],
+    select,
+    textarea {
+      width: 100% !important;
+      font-size: 14px !important;
+      margin: 2px 0 !important;
+    }
+    #calcA, #calcB {
+      width: 72px !important;
+      display: inline-block;
+    }
+    #calcOp {
+      width: auto !important;
+      display: inline-block;
+    }
+    progress {
+      width: 100% !important;
+    }
+
+    /* ASCII-арт чтобы не распирал экран */
+    pre {
+      font-size: 9px !important;
+      overflow-x: auto;
+    }
+
+    /* Баннеры 88x31 */
+    .badge88 {
+      width: 45% !important;
+      min-width: 105px;
+    }
+
+    /* Мини-игра */
+    #arena {
+      height: 170px !important;
+    }
+    #runawayBtn {
+      font-size: 12px !important;
+      padding: 7px 10px !important;
+    }
+
+    /* Компактные фиксированные элементы */
+    #fakePopup {
+      top: 8px;
+      right: 8px;
+      left: 8px;
+      width: auto;
+      max-width: 300px;
+      margin: 0 auto;
+    }
+    #skrepysh {
+      right: 6px;
+      bottom: 36px;
+      width: 145px;
+      padding: 4px;
+      font-size: 10px;
+      opacity: 0.96;
+    }
+    #bottomTicker {
+      font-size: 12px;
+    }
+    #gyroHud {
+      top: auto;
+      bottom: 36px;
+      left: 6px;
+      max-width: calc(100vw - 165px);
+      font-size: 10px;
+      padding: 4px 6px;
+    }
+
+    /* Менее агрессивный 3D-разлёт на маленьком экране чтобы текст оставался читаемым */
+    body.gyro-active #main {
+      transform:
+        perspective(700px)
+        translate3d(var(--shakeX), var(--shakeY), 0)
+        rotateX(calc(var(--gx) * 0.35))
+        rotateY(calc(var(--gy) * 0.35))
+        rotateZ(calc(var(--gz) * 0.16));
+    }
+
+    /* Чуть тише декоративные наклоны */
+    .ccc, .ddd {
+      transform: none;
+    }
+  }
 </StYlE>
 </hEaD>
 
 <bOdY BgCoLoR="#330066" tExT="#00ff00" LiNk="#ffff00" VlInK="#ff00ff" AlInK="#00ffff" leftmargin="0" topmargin="0">
 
 <!-- Дублирующиеся ID — классика жанра! -->
+<DiV id="gyroHud">
+  <b style="color:#ff00ff;">🌀 ГИРО-ХАОС: <span id="gyroModeLbl">ВЫКЛ</span></b><br>
+  α:<span id="gAlpha">0</span>° β:<span id="gBeta">0</span>° γ:<span id="gGamma">0</span>°<br>
+  Тряска: <span id="gShake">0</span> | Сила: <span id="gPower">0.0</span>G
+</DiV>
 <CeNtEr id=main>
 
   <!-- Фейковое системное окно "ВЫ ВЫИГРАЛИ НИЧЕГО" -->
@@ -245,6 +511,8 @@
         <div class="btn3d" onclick="toggleHacker()" style="background:linear-gradient(#003300,#009900);">🕶️ РЕЖИМ ХАКЕР</div>
         <div class="btn3d" onclick="toggleWorse()" style="background:linear-gradient(#ff6600,#ff0000);">🔥 СДЕЛАТЬ ЕЩЁ ХУЖЕ</div>
         <div class="btn3d" onclick="playRingtone()" style="background:linear-gradient(#0000ff,#00ccff);color:#000 !important;">🔊 ПОЛИФОНИЯ</div>
+        <div class="btn3d" id="gyroBtn" onclick="toggleGyro()" style="background:linear-gradient(#ff00aa,#ffaa00);color:#000 !important;border-color:#00ffff;">🌀 ГИРОСКОП (КРУТИТЬ ВСЁ!)</div>
+        <div class="btn3d" id="spinDemoBtn" onclick="toggleSpinDemo()" style="background:linear-gradient(#00ffaa,#0066ff);color:#000 !important;">🌪️ БЕШЕНОЕ ВРАЩЕНИЕ</div>
       </tD>
     </tR>
   </tAbLe>
@@ -378,7 +646,7 @@
           </p>
 
           <!-- Ещё одна бессмысленная вложенная таблица -->
-          <table width="100%" border="3" cellpadding="4" cellspacing="3" bgcolor="#ffffff" style="color:#000;">
+          <table width="100%" border="3" cellpadding="4" cellspacing="3" bgcolor="#ffffff" style="color:#000;" class="stackMobile">
             <tr>
               <td bgcolor="#ffee00">
                 <table width="100%" border="2" bgcolor="#00ffff">
@@ -402,7 +670,7 @@
         <br><br>
 
         <!-- Секция: SVG-Шедевр + Топ-10 причин -->
-        <table width="100%" border="5" bordercolor="#ffff00" cellpadding="6" bgcolor="#003366">
+        <table width="100%" border="5" bordercolor="#ffff00" cellpadding="6" bgcolor="#003366" class="stackMobile">
           <tr>
             <td width="52%" style="color:#ffff00;">
               <h2 style="margin:0 0 6px 0;font-family:Impact;color:#00ff00;letter-spacing:2px;">
@@ -473,7 +741,8 @@
           <h2 style="margin:0 0 6px 0;color:#000080;text-align:center;font-family:'Papyrus';font-size:24px;">
             💰💰💰 ПРАЙС-ЛИСТ МОИХ ЭЛИТНЫХ УСЛУГ 💰💰💰
           </h2>
-          <table width="100%" border="6" cellpadding="5" cellspacing="4" bgcolor="#ffffff" style="border-style:outset;color:#000;font-size:13px;">
+          <div class="tableScroll">
+          <table width="100%" border="6" cellpadding="5" cellspacing="4" bgcolor="#ffffff" style="border-style:outset;color:#000;font-size:13px;min-width:460px;">
             <tr bgcolor="#ff0000" style="color:#ffff00;">
               <th>УСЛУГА</th>
               <th>КАЧЕСТВО</th>
@@ -508,6 +777,7 @@
               <td bgcolor="#000" style="color:#ff0000;"><b>НЕ ПРОДАЁТСЯ!!</b></td>
             </tr>
           </table>
+          </div>
         </div>
 
         <br><br>
@@ -517,7 +787,7 @@
           <h2 style="margin:0 0 8px 0;color:#ffff00;text-align:center;">
             🖼️ ФОТОАЛЬБОМ «КАК Я ПРОВЁЛ ЛЕТО 2004» (нажмите для увеличения — не увеличится)
           </h2>
-          <table width="100%" cellspacing="6" cellpadding="4" border="0">
+          <table width="100%" cellspacing="6" cellpadding="4" border="0" class="stackMobile">
             <tr>
               <td width="33%" class="brokenPhoto" onclick="document.getElementById('logMsg').innerHTML='❌ Ошибка 404: фото на дискете A:\\ у бабушки.'">
                 <div style="border:1px solid #888;height:78px;display:flex;align-items:center;justify-content:center;background:#eee;flex-direction:column;">
@@ -551,7 +821,7 @@
             🧪 ЛАБОРАТОРИЯ БЕСПОЛЕЗНЫХ, НО РАБОЧИХ ГАДЖЕТОВ 🧪
           </h2>
 
-          <table width="100%" cellpadding="6" cellspacing="5" border="4" bgcolor="#222200">
+          <table width="100%" cellpadding="6" cellspacing="5" border="4" bgcolor="#222200" class="stackMobile">
             <tr>
               <!-- Конвертер в ЛЕсЕнКу -->
               <td width="50%" bgcolor="#330033" style="color:#fff;">
@@ -601,7 +871,7 @@
             Попыток промаха: <b id="missCount">0</b> | Поймано: <b id="hitCount">0</b>
           </p>
           <div id="arena" style="position:relative;height:145px;background:repeating-radial-gradient(circle,#ccffff,#ccffff 10px,#ffccff 10px,#ffccff 20px);border:5px inset #0000ff;overflow:hidden;">
-            <div id="runawayBtn" onmouseover="runAway()" onclick="caughtBtn()" style="position:absolute;left:20px;top:50px;background:#ff0000;color:#ffff00;border:4px outset #fff;padding:6px 12px;font-family:Impact;cursor:pointer;font-size:14px;">
+            <div id="runawayBtn" onmouseover="runAway()" ontouchstart="runAway()" onclick="caughtBtn()" style="position:absolute;left:20px;top:50px;background:#ff0000;color:#ffff00;border:4px outset #fff;padding:6px 12px;font-family:Impact;cursor:pointer;font-size:14px;">
               ЗАКРЫТЬ ЭТОТ УЖАС
             </div>
           </div>
@@ -615,7 +885,7 @@
             📖 ГОСТЕВАЯ КНИГА И АНКЕТА ПРИЁМА В ДРУЗЬЯ
           </h2>
           <form onsubmit="return submitGuestbook()">
-            <table width="100%" border="3" cellpadding="4" cellspacing="2" bgcolor="#ffffdd" style="font-size:12px;">
+            <table width="100%" border="3" cellpadding="4" cellspacing="2" bgcolor="#ffffdd" style="font-size:12px;" class="stackMobile">
               <tr>
                 <td><label for="несуществующий_id">Ваше крутое имя / ник:</label></td>
                 <td><input type="text" id="gbName" placeholder="СуперХакер2005" required></td>
@@ -720,7 +990,7 @@
         <br><br>
 
         <!-- Секция: РЕЦЕПТЫ И ВЛОЖЕННЫЕ СПИСКИ -->
-        <table width="100%" border="5" bgcolor="#004444" bordercolor="#ffcc00" cellpadding="6">
+        <table width="100%" border="5" bgcolor="#004444" bordercolor="#ffcc00" cellpadding="6" class="stackMobile">
           <tr>
             <td width="50%" style="color:#fff;">
               <b style="color:#ffff00;">🍝 РЕЦЕПТ «БУТЕРБРОД СТУДЕНТА»:</b>
@@ -1119,6 +1389,224 @@
       })(i);
     }
     document.getElementById("logMsg").innerHTML = "🎵 Пиу-пиу! Полифония 4-голосная активирована!";
+  }
+
+  // ===== ГИРОСКОП / АКСЕЛЕРОМЕТР / БЕШЕНЫЙ ХАОС =====
+  var gyroOn = false;
+  var spinDemoOn = false;
+  var gyroRaf = null;
+  var targetAlpha = 0, targetBeta = 0, targetGamma = 0;
+  var curAlpha = 0, curBeta = 0, curGamma = 0;
+  var spinAngle = 0;
+  var shakeCount = 0;
+  var lastShakeTime = 0;
+  var shakeImpulse = 0;
+  var lastAccel = { x: 0, y: 0, z: 0 };
+  var sensorFired = false;
+  var rootStyle = document.documentElement.style;
+
+  function clamp(v, min, max) {
+    return v < min ? min : (v > max ? max : v);
+  }
+
+  function handleOrientation(e) {
+    if (e.beta === null && e.gamma === null && e.alpha === null) return;
+    sensorFired = true;
+    targetAlpha = e.alpha || 0;
+    targetBeta = clamp((e.beta || 0) - 45, -60, 60);
+    targetGamma = clamp(e.gamma || 0, -60, 60);
+    var lbl = document.getElementById("gyroModeLbl");
+    if (lbl && gyroOn && !spinDemoOn) lbl.innerText = "ГИРОСКОП";
+  }
+
+  function handleMotion(e) {
+    var acc = e.accelerationIncludingGravity || e.acceleration;
+    if (!acc || acc.x === null) return;
+    sensorFired = true;
+    var dx = (acc.x || 0) - lastAccel.x;
+    var dy = (acc.y || 0) - lastAccel.y;
+    var dz = (acc.z || 0) - lastAccel.z;
+    lastAccel = { x: acc.x || 0, y: acc.y || 0, z: acc.z || 0 };
+
+    var delta = Math.sqrt(dx * dx + dy * dy + dz * dz);
+    var gEl = document.getElementById("gPower");
+    if (gEl) gEl.innerText = (delta / 9.8).toFixed(1);
+
+    var now = Date.now();
+    if (delta > 15 && now - lastShakeTime > 380) {
+      lastShakeTime = now;
+      shakeCount++;
+      shakeImpulse = Math.min(28, delta * 0.9);
+      document.getElementById("gShake").innerText = shakeCount;
+      document.body.classList.add("gyro-shake");
+      setTimeout(function() { document.body.classList.remove("gyro-shake"); }, 220);
+
+      // От тряски всё прыгает и накручивается счётчик!
+      bumpCounter();
+      runAway();
+      beep(200 + Math.floor(Math.random() * 500));
+      document.getElementById("logMsg").innerHTML = "🫨 ТРЯСКА #" + shakeCount + "! ВСЁ ПОЛЕТЕЛО В КОСМОС!";
+    }
+  }
+
+  function handleMouseTilt(e) {
+    if (!gyroOn || sensorFired || spinDemoOn) return;
+    var cx = window.innerWidth / 2 || 1;
+    var cy = window.innerHeight / 2 || 1;
+    targetGamma = clamp(((e.clientX - cx) / cx) * 40, -45, 45);
+    targetBeta = clamp(((e.clientY - cy) / cy) * -40, -45, 45);
+    targetAlpha = ((e.clientX / window.innerWidth) * 360) % 360;
+    var lbl = document.getElementById("gyroModeLbl");
+    if (lbl) lbl.innerText = "МЫШЬ-ГИРО";
+  }
+
+  function startGyroLoop() {
+    if (gyroRaf) return;
+    function tick() {
+      if (!gyroOn && !spinDemoOn) {
+        gyroRaf = null;
+        return;
+      }
+
+      if (spinDemoOn) {
+        var t = Date.now() / 1000;
+        targetBeta = Math.sin(t * 2.4) * 35;
+        targetGamma = Math.cos(t * 1.9) * 40;
+        targetAlpha = (t * 120) % 360;
+        spinAngle += 2.6;
+      } else {
+        spinAngle += (curGamma * 0.14) + (shakeImpulse * 0.55);
+      }
+
+      curAlpha += (targetAlpha - curAlpha) * 0.18;
+      curBeta += (targetBeta - curBeta) * 0.18;
+      curGamma += (targetGamma - curGamma) * 0.18;
+
+      var sx = 0, sy = 0;
+      if (shakeImpulse > 0.2) {
+        sx = (Math.random() - 0.5) * shakeImpulse * 1.6;
+        sy = (Math.random() - 0.5) * shakeImpulse * 1.6;
+        shakeImpulse *= 0.88;
+      } else {
+        shakeImpulse = 0;
+      }
+
+      var scale = 1 + Math.min(0.18, (Math.abs(curGamma) + Math.abs(curBeta)) / 400 + shakeImpulse * 0.01);
+      var hue = (curAlpha + spinAngle * 1.5) % 360;
+
+      rootStyle.setProperty("--gx", curBeta.toFixed(2) + "deg");
+      rootStyle.setProperty("--gy", curGamma.toFixed(2) + "deg");
+      rootStyle.setProperty("--gz", (curGamma * 0.55).toFixed(2) + "deg");
+      rootStyle.setProperty("--spin", spinAngle.toFixed(2) + "deg");
+      rootStyle.setProperty("--hue", hue.toFixed(1) + "deg");
+      rootStyle.setProperty("--tx", (curGamma * 0.35).toFixed(1) + "px");
+      rootStyle.setProperty("--ty", (curBeta * 0.25).toFixed(1) + "px");
+      rootStyle.setProperty("--shakeX", sx.toFixed(1) + "px");
+      rootStyle.setProperty("--shakeY", sy.toFixed(1) + "px");
+      rootStyle.setProperty("--chaosScale", scale.toFixed(3));
+
+      document.getElementById("gAlpha").innerText = Math.round(curAlpha);
+      document.getElementById("gBeta").innerText = Math.round(curBeta);
+      document.getElementById("gGamma").innerText = Math.round(curGamma);
+
+      gyroRaf = requestAnimationFrame(tick);
+    }
+    gyroRaf = requestAnimationFrame(tick);
+  }
+
+  function resetGyroVars() {
+    rootStyle.setProperty("--gx", "0deg");
+    rootStyle.setProperty("--gy", "0deg");
+    rootStyle.setProperty("--gz", "0deg");
+    rootStyle.setProperty("--spin", "0deg");
+    rootStyle.setProperty("--hue", "0deg");
+    rootStyle.setProperty("--tx", "0px");
+    rootStyle.setProperty("--ty", "0px");
+    rootStyle.setProperty("--shakeX", "0px");
+    rootStyle.setProperty("--shakeY", "0px");
+    rootStyle.setProperty("--chaosScale", "1");
+    spinAngle = 0;
+    shakeImpulse = 0;
+  }
+
+  function attachMotionListeners() {
+    window.addEventListener("deviceorientation", handleOrientation, true);
+    window.addEventListener("devicemotion", handleMotion, true);
+    window.addEventListener("mousemove", handleMouseTilt);
+  }
+
+  function detachMotionListeners() {
+    window.removeEventListener("deviceorientation", handleOrientation, true);
+    window.removeEventListener("devicemotion", handleMotion, true);
+    window.removeEventListener("mousemove", handleMouseTilt);
+  }
+
+  function updateGyroButtons() {
+    var gb = document.getElementById("gyroBtn");
+    var sb = document.getElementById("spinDemoBtn");
+    if (gb) gb.innerHTML = gyroOn ? "🛑 ВЫКЛ ГИРОСКОП" : "🌀 ГИРОСКОП (КРУТИТЬ ВСЁ!)";
+    if (sb) sb.innerHTML = spinDemoOn ? "🧱 ОСТАНОВИТЬ ВРАЩЕНИЕ" : "🌪️ БЕШЕНОЕ ВРАЩЕНИЕ";
+    if (gyroOn || spinDemoOn) {
+      document.body.classList.add("gyro-active");
+    } else {
+      document.body.classList.remove("gyro-active");
+      document.body.classList.remove("gyro-shake");
+      resetGyroVars();
+    }
+  }
+
+  function toggleGyro() {
+    if (gyroOn) {
+      gyroOn = false;
+      spinDemoOn = false;
+      detachMotionListeners();
+      updateGyroButtons();
+      document.getElementById("logMsg").innerHTML = "🧱 Фух, земля снова ровная. Гироскоп выключен.";
+      return;
+    }
+
+    var start = function() {
+      gyroOn = true;
+      sensorFired = false;
+      attachMotionListeners();
+      updateGyroButtons();
+      document.getElementById("gyroModeLbl").innerText = "ЖДУ ДАТЧИК";
+      startGyroLoop();
+      document.getElementById("logMsg").innerHTML = "🌀 КРУТИ И ТРЯСИ ТЕЛЕФОН (или води мышкой на ПК)!";
+    };
+
+    // Запрос разрешения для iOS 13+ Safari
+    var needOri = typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function";
+    var needMot = typeof DeviceMotionEvent !== "undefined" && typeof DeviceMotionEvent.requestPermission === "function";
+    if (needOri || needMot) {
+      Promise.all([
+        needOri ? DeviceOrientationEvent.requestPermission().catch(function() { return "denied"; }) : Promise.resolve("granted"),
+        needMot ? DeviceMotionEvent.requestPermission().catch(function() { return "denied"; }) : Promise.resolve("granted")
+      ]).then(function(results) {
+        start();
+        if (results[0] !== "granted" && results[1] !== "granted") {
+          document.getElementById("logMsg").innerHTML = "⚠️ Нет доступа к датчикам — жми «БЕШЕНОЕ ВРАЩЕНИЕ»!";
+        }
+      });
+    } else {
+      start();
+    }
+  }
+
+  function toggleSpinDemo() {
+    spinDemoOn = !spinDemoOn;
+    if (spinDemoOn) {
+      document.getElementById("gyroModeLbl").innerText = "ТУРБО";
+      shakeImpulse = 10;
+      startGyroLoop();
+      document.getElementById("logMsg").innerHTML = "🌪️ АААА! ВСЁ КРУТИТСЯ! ДЕРЖИТЕСЬ ЗА СТУЛ!";
+    } else {
+      if (gyroOn) {
+        document.getElementById("gyroModeLbl").innerText = sensorFired ? "ГИРОСКОП" : "МЫШЬ-ГИРО";
+      }
+      document.getElementById("logMsg").innerHTML = "😮‍💨 Вращение остановлено. Голова ещё кружится.";
+    }
+    updateGyroButtons();
   }
 </ScRiPt>
 
